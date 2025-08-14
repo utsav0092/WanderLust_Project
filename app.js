@@ -1,0 +1,85 @@
+// Reguler setup
+const express = require('express');
+const mongoose = require('mongoose');
+const path = require('path');
+const Listing = require('./models/listing.js');
+const app = express();
+const port = 8080;
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+app.use(express.urlencoded({ extended: true }));
+
+//-----------------------------------------------------------------------
+
+// MongoDB setup
+const mongoURL = 'mongodb://127.0.0.1:27017/wonderlust';
+async function main() {
+    await mongoose.connect(mongoURL);
+}
+main()
+    .then(res => console.log("connected"))
+    .catch(err => console.log(err));
+
+//-------------------------------------------------------------------------
+
+// Endpoints / Routes
+// app.get('/', (req, res) => {
+//     res.send("Hello world");
+// });
+
+// For sample input
+// app.get('/testListing', async (req, res) => {
+//     let samplelisting = new Listing({
+//         title: "My second new Villa",
+//         des: "By the beach oppsite side",
+//         price: 20000.1,
+//         location: "Navi Mumbai",
+//         country: "India"
+//     });
+
+//     await samplelisting.save();
+//     console.log("sample is saved");
+//     res.send("Success");
+//     // .then(res => console.log(res))
+//     // .catch(err => console.log(err));
+// });
+
+//-------------------------------------------------------------------------
+
+// Crude Operation / Routing
+
+// GET /listings - all listings Index route
+app.get('/listings', async (req, res) => {
+    const allListing = await Listing.find({});
+    res.render('listings/index.ejs', { allListing });
+});
+
+// Create : New and Create Ruote
+// GET /Listings/new - to form
+app.get('/listings/new', (req, res) => {
+    res.render('listings/new.ejs');
+});
+// POST /listings
+app.post('/listings', async (req, res) => {
+    // let { title, des, img, price, location, country } = req.body;
+    const newListing = new Listing(req.body.listing);
+    await newListing.save();
+    // console.log(newListing);
+    res.redirect(302, "/listings");
+});
+
+// GET /listings/:id - Read show route
+app.get('/listings/:id', async (req, res) => {
+    let { id } = req.params;
+    const listing = await Listing.findById(id);
+    res.render('listings/show.ejs', { listing });
+});
+
+//-------------------------------------------------------------------------
+
+//Listening port
+app.listen(port, () => {
+    console.log(`App is running on http://localhost:${port}/listings`);
+});
