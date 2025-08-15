@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+</head>
+
+<body>
+    <h1>Update List</h1>
+    <form action="/listings/<%= listing._id %>?_method=put" method="post">
+        <label for="title">Title</label>
+        <br>
+        <input type="text" id="title" name="listing[title]" value="<%= listing.title %>" required>
+        <br>
+        <label for="des">Description</label>
+        <br>
+        <textarea id="des" name="listing[des]" required><%= listing.des %></textarea>
+        <br>
+        <label for="img">Image</label>
+        <br>
+        <input type="text" name="listing[img]" id="img" value="<%= listing.img %>">
+        <br>
+        <label for="price">Price</label>
+        <br>
+        <input type="number" id="price" name="listing[price]" value="<%= listing.price %>" required>
+        <br>
+        <label for="location">Location</label>
+        <br>
+        <input type="text" id="location" name="listing[location]" value="<%= listing.location %>" required>
+        <br>
+        <label for="country">Country</label>
+        <br>
+        <input type="text" id="country" name="listing[country]" value="<%= listing.country %>" required>
+        <br>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+</body>

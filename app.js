@@ -3,6 +3,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
 const Listing = require('./models/listing.js');
+const methodOverride = require('method-override');
+const ejsMate = require('ejs-mate');
 const app = express();
 const port = 8080;
 
@@ -10,6 +12,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride("_method"));
 
 //-----------------------------------------------------------------------
 
@@ -75,6 +78,31 @@ app.get('/listings/:id', async (req, res) => {
     let { id } = req.params;
     const listing = await Listing.findById(id);
     res.render('listings/show.ejs', { listing });
+});
+
+// Update: Edit and Update Route
+// GET /listings/:id/edit -> edit form
+app.get("/listings/:id/edit", async (req, res) => {
+    let { id } = req.params;
+    let listing = await Listing.findById(id);
+    res.render("listings/edit.ejs", { listing });
+});
+
+// Update route
+app.put('/listings/:id', async (req, res) => {
+    let { id } = req.params;
+    await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    // console.log(await Listing.findById(id));
+    res.redirect(302, `/listings/${id}`);
+});
+
+// Delete : delete the post
+// DELETE //listings/:id
+app.delete('/listings/:id', async (req, res) => {
+    let { id } = req.params;
+    let deletedlist = await Listing.findByIdAndDelete(id);
+    console.log(deletedlist);
+    res.redirect(302, '/listings');
 });
 
 //-------------------------------------------------------------------------
