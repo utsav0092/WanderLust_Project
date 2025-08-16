@@ -1,40 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
+<% layout("/layouts/boilerplate.ejs") %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post New</title>
-</head>
-
-<body>
-    <h1>Creating a New List</h1>
-    <form method="post" action="/listings">
-        <label for="title">Title</label>
-        <br>
-        <input type="text" id="title" name="listing[title]" placeholder="Enter your title" required>
-        <br>
-        <label for="des">Description</label>
-        <br>
-        <textarea id="des" name="listing[des]" placeholder="Enter your Description" required></textarea>
-        <br>
-        <label for="img">Image</label>
-        <br>
-        <input type="text" name="listing[img]" id="img" placeholder="Enter your image's URL">
-        <br>
-        <label for="price">Price</label>
-        <br>
-        <input type="number" id="price" name="listing[price]" placeholder="Enter your price" required>
-        <br>
-        <label for="location">Location</label>
-        <br>
-        <input type="text" id="location" name="listing[location]" placeholder="Enter your location" required>
-        <br>
-        <label for="country">Country</label>
-        <br>
-        <input type="text" id="country" name="listing[country]" placeholder="Enter your country" required>
-        <br>
-        <br>
-        <button type="submit">Create New</button>
-    </form>
-</body>
+    <body>
+        <h1>Creating a New List</h1>
+        <form method="post" action="/listings">
+            <label for="title">Title</label>
+            <br>
+            <input type="text" id="title" name="listing[title]" placeholder="Enter your title" required>
+            <br>
+            <label for="des">Description</label>
+            <br>
+            <textarea id="des" name="listing[des]" placeholder="Enter your Description" required></textarea>
+            <br>
+            <label for="img">Image</label>
+            <br>
+            <input type="text" name="listing[img]" id="img" placeholder="Enter your image's URL">
+            <br>
+            <label for="price">Price</label>
+            <br>
+            <input type="number" id="price" name="listing[price]" placeholder="Enter your price" required>
+            <br>
+            <label for="location">Location</label>
+            <br>
+            <input type="text" id="location" name="listing[location]" placeholder="Enter your location" required>
+            <br>
+            <label for="country">Country</label>
+            <br>
+            <input type="text" id="country" name="listing[country]" placeholder="Enter your country" required>
+            <br>
+            <br>
+            <button type="submit">Create New</button>
+        </form>
+    </body>
