@@ -13,6 +13,7 @@ const port = 8080;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+app.use(express.static(path.join(__dirname, "/public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 
@@ -56,6 +57,10 @@ main()
 
 //-------------------------------------------------------------------------
 
+app.get('/', (req, res) => {
+    res.send("Hello To Home Page");
+});
+
 // Crude Operation / Routing
 
 // GET /listings - all listings Index route
@@ -73,6 +78,7 @@ app.get('/listings/new', (req, res) => {
 app.post('/listings', async (req, res) => {
     // let { title, des, img, price, location, country } = req.body;
     const newListing = new Listing(req.body.listing);
+    console.log("New post added : ", newListing);
     await newListing.save();
     // console.log(newListing);
     res.redirect(302, "/listings");
@@ -106,7 +112,7 @@ app.put('/listings/:id', async (req, res) => {
 app.delete('/listings/:id', async (req, res) => {
     let { id } = req.params;
     let deletedlist = await Listing.findByIdAndDelete(id);
-    console.log(deletedlist);
+    console.log("Deleted post : ", deletedlist);
     res.redirect(302, '/listings');
 });
 
