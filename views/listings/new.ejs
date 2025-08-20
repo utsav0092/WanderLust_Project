@@ -1,33 +1,49 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
     <body>
-        <h1>Creating a New List</h1>
-        <form method="post" action="/listings">
-            <label for="title">Title</label>
-            <br>
-            <input type="text" id="title" name="listing[title]" placeholder="Enter your title" required>
-            <br>
-            <label for="des">Description</label>
-            <br>
-            <textarea id="des" name="listing[des]" placeholder="Enter your Description" required></textarea>
-            <br>
-            <label for="img">Image</label>
-            <br>
-            <input type="text" name="listing[img]" id="img" placeholder="Enter your image's URL">
-            <br>
-            <label for="price">Price</label>
-            <br>
-            <input type="number" id="price" name="listing[price]" placeholder="Enter your price" required>
-            <br>
-            <label for="location">Location</label>
-            <br>
-            <input type="text" id="location" name="listing[location]" placeholder="Enter your location" required>
-            <br>
-            <label for="country">Country</label>
-            <br>
-            <input type="text" id="country" name="listing[country]" placeholder="Enter your country" required>
-            <br>
-            <br>
-            <button type="submit">Create New</button>
-        </form>
+        <div class="row mt-5">
+            <div class="col-8 offset-2">
+                <h1>Creating a New List</h1>
+                <form method="post" action="/listings" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" id="title" name="listing[title]" placeholder="Enter your title"
+                            class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="des" class="form-label">Description</label>
+                        <textarea id="des" name="listing[des]" placeholder="Enter your Description" class="form-control"
+                            required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="img" class="form-label">Image URL</label>
+                        <input type="text" name="listing[img]" id="img" placeholder="Enter your image's URL"
+                            class="form-control">
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-label">&#8377; Price</label>
+                            <input type="number" id="price" name="listing[price]" placeholder="1200"
+                                class="form-control" required>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" id="location" name="listing[location]" placeholder="Enter your location"
+                                class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" id="country" name="listing[country]" placeholder="Enter your country"
+                            class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark mt-2 add-btn">Create New</button>
+                </form>
+            </div>
+        </div>
     </body>

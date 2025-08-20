@@ -16,32 +16,32 @@ const Schema = mongoose.Schema;
 const listingSchema = new Schema({
     title: {
         type: String,
-        required: true, // title is required
+        required: true,
     },
     des: {
         type: String,
-        required: true, // description is required
+        required: true,
     },
     img: {
         type: String,
         // default value set using ternary operator (src : mongoose -> doc -> virtual)
-        default: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8&auto=format&fit=crop&w=800&q=60",
+        default: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
         set: (v) =>
             v === ""
-                ? "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8&auto=format&fit=crop&w=800&q=60"
+                ? "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60"
                 : v,
     },
     price: {
         type: Number,
-        required: true, // price is required
+        required: true,
     },
     location: {
         type: String,
-        required: true, // location is required
+        required: true,
     },
     country: {
         type: String,
-        required: true, // country is required
+        required: true,
     }
 });
 

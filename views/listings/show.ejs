@@ -1,28 +1,138 @@
 <% layout("layouts/boilerplate.ejs") %>
 
     <body>
-        <h1>Listing Dashboard : </h1>
-        <ul>
-            <li>Id : <%= listing._id %>
-            </li>
-            <li>Title : <%= listing.title %>
-            </li>
-            <li>Description : <%= listing.des %>
-            </li>
-            <!-- printing the price in Indian pattern using toLocaleString(-"-); -->
-            <li>Price : &#8377;<%= listing.price.toLocaleString("en-IN") %>/-
-            </li>
-            <li>Location : <%= listing.location %>
-            </li>
-            <li>Country : <%= listing.country %>
-            </li>
-        </ul>
-        <a href="/listings/<%= listing._id %>/edit">
-            <button>Edit this Post</button>
-        </a>
-        <br>
-        <br>
-        <form action="/listings/<%= listing._id %>?_method=delete" method="post">
-            <button>Delete this Post</button>
-        </form>
+        <div class="container my-5">
+            <div class.blade.php" row justify-content-center">
+                <div class="col-xl-10">
+                    <div class="row g-5">
+                        <div class="col-md-6 animate-on-load">
+                            <img src="<%= listing.img %>" alt="Listing Image" class="img-fluid rounded-4 shadow-lg"
+                                style="object-fit: cover; width: 100%; height: 100%;">
+                        </div>
+
+                        <div class="col-md-6 d-flex flex-column">
+                            <div class="animate-on-load">
+                                <h1 class="display-4">
+                                    <%= listing.title %>
+                                </h1>
+                                <p class="h5 text-muted fw-light mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        class="bi bi-geo-alt-fill" viewBox="0 0 16 16" style="margin-top: -4px;">
+                                        <path
+                                            d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                                    </svg>
+                                    <%= listing.location %>, <%= listing.country %>
+                                </p>
+                            </div>
+
+                            <hr class="animate-on-load">
+
+                            <p class="lead animate-on-load">
+                                <%= listing.des %>
+                            </p>
+
+                            <ul class="list-unstyled my-4 lh-lg animate-on-load">
+                                <li><b>ID:</b> <span class="text-muted">
+                                        <%= listing._id %>
+                                    </span></li>
+                            </ul>
+
+                            <div class="p-3 bg-light rounded-3 animate-on-load">
+                                <h3 class="fw-bold">&#8377;<%= listing.price.toLocaleString("en-IN") %> / <span
+                                            class="fw-light">night</span></h3>
+                            </div>
+
+                            <div class="mt-auto pt-4 animate-on-load">
+                                <a href="/listings/<%= listing._id %>/edit">
+                                    <button class="btn btn-dark btn-lg">Edit this Post</button>
+                                </a>
+                                <br><br>
+                                <button id="deleteBtn" class="btn btn-danger btn-lg">Delete this Post</button>
+                                <div id="confirmDelete" style="display: none; margin-top: 10px;">
+                                    <strong>Are you sure?</strong>
+                                    <form action="/listings/<%= listing._id %>?_method=delete" method="post"
+                                        class="d-inline ms-2">
+                                        <button class="btn btn-outline-danger">Confirm Delete</button>
+                                    </form>
+                                    <button type="button" id="cancelDeleteBtn"
+                                        class="btn btn-secondary ms-1">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </body>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-load {
+            animation: fadeInUp 0.7s ease-out forwards;
+            opacity: 0;
+        }
+
+        .col-md-6:last-child .animate-on-load:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .col-md-6:last-child .animate-on-load:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .col-md-6:last-child .animate-on-load:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .col-md-6:last-child .animate-on-load:nth-child(4) {
+            animation-delay: 0.5s;
+        }
+
+        .col-md-6:last-child .animate-on-load:nth-child(5) {
+            animation-delay: 0.6s;
+        }
+
+        .col-md-6:last-child .animate-on-load:nth-child(6) {
+            animation-delay: 0.7s;
+        }
+
+        .btn {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const deleteButton = document.getElementById('deleteBtn');
+            const confirmationDiv = document.getElementById('confirmDelete');
+            const cancelButton = document.getElementById('cancelDeleteBtn');
+
+            if (deleteButton && confirmationDiv && cancelButton) {
+                deleteButton.addEventListener('click', () => {
+                    deleteButton.style.display = 'none';
+                    confirmationDiv.style.display = 'inline-block';
+                });
+
+                cancelButton.addEventListener('click', () => {
+                    confirmationDiv.style.display = 'none';
+                    deleteButton.style.display = 'inline-block';
+                });
+            }
+        });
+    </script>

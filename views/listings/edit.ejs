@@ -1,33 +1,49 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
     <body>
-        <h1>Update List</h1>
-        <form action="/listings/<%= listing._id %>?_method=put" method="post">
-            <label for="title">Title</label>
-            <br>
-            <input type="text" id="title" name="listing[title]" value="<%= listing.title %>" required>
-            <br>
-            <label for="des">Description</label>
-            <br>
-            <textarea id="des" name="listing[des]" required><%= listing.des %></textarea>
-            <br>
-            <label for="img">Image</label>
-            <br>
-            <input type="text" name="listing[img]" id="img" value="<%= listing.img %>">
-            <br>
-            <label for="price">Price</label>
-            <br>
-            <input type="number" id="price" name="listing[price]" value="<%= listing.price %>" required>
-            <br>
-            <label for="location">Location</label>
-            <br>
-            <input type="text" id="location" name="listing[location]" value="<%= listing.location %>" required>
-            <br>
-            <label for="country">Country</label>
-            <br>
-            <input type="text" id="country" name="listing[country]" value="<%= listing.country %>" required>
-            <br>
-            <br>
-            <button type="submit">Submit</button>
-        </form>
+        <div class="row mt-5">
+            <div class="col-8 offset-2">
+                <h1>Edit this List</h1>
+                <form action="/listings/<%= listing._id %>?_method=put" method="post" class="needs-validation"
+                    novalidate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" id="title" name="listing[title]" value="<%= listing.title %>"
+                            class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="des" class="form-label">Description</label>
+                        <textarea id="des" name="listing[des]" required
+                            class="form-control"><%= listing.des %></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="img" class="form-label">Image URL</label>
+                        <input type="text" class="form-control" name="listing[img]" id="img" value="<%= listing.img %>">
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number" class="form-control" id="price" name="listing[price]"
+                                value="<%= listing.price %>" required>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" name="listing[location]"
+                                value="<%= listing.location %>" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" class="form-control" id="country" name="listing[country]"
+                            value="<%= listing.country %>" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark add-btn mt-2">Submit</button>
+                </form>
+            </div>
+        </div>
     </body>

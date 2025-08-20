@@ -1,18 +1,95 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
     <body>
-        <h1>All Listings</h1>
-        <!-- <form action="/listings/new" method="get">
-            <button>New Post</button>
-        </form> -->
-        <br>
-        <ul>
-            <% for(let listing of allListing) { %>
-                <li>
-                    <a href="/listings/<%= listing._id %>">
-                        <%= listing.title %>
-                    </a>
-                </li>
-                <% } %>
-        </ul>
+        <div class="container mt-4">
+            <h1>All Listings</h1>
+            <br>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <% allListing.forEach((listing, i)=> { %>
+                    <div class="col">
+                        <a href="/listings/<%= listing._id %>" class="text-decoration-none card-hover card-load"
+                            style="--delay: <%= i * 50 %>ms">
+                            <div class="card h-100 rounded-4">
+                                <img src="<%= listing.img %>" class="card-img-top" alt="Listing Image"
+                                    style="height: 20rem; object-fit: cover;">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title">
+                                        <b>
+                                            <%= listing.title %>
+                                        </b>
+                                    </h5>
+                                    <p class="card-text">
+                                        &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <% }) %>
+            </div>
+        </div>
     </body>
+
+    <style>
+        /* 2. Decreased the animation duration from 0.6s to 0.3s */
+        .card-load {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+            transition-delay: var(--delay, 0ms);
+        }
+
+        .card-load.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Enhanced Hover Effect */
+        .card-hover .card {
+            border: 2px solid transparent;
+            overflow: hidden;
+            transition: box-shadow 0.4s ease, transform 0.4s ease, border 0.4s ease;
+        }
+
+        .card-hover .card-img-top {
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .card-hover .card-title b {
+            transition: color 0.3s ease;
+        }
+
+        .card-hover:hover .card {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1), 0 8px 10px rgba(0, 0, 0, 0.08);
+            border: 2px solid #fe424d;
+        }
+
+        .card-hover:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .card-hover:hover .card-title b {
+            color: #fe424d;
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const cards = document.querySelectorAll('.card-load');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
