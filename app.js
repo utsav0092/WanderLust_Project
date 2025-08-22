@@ -5,6 +5,8 @@ const path = require('path');
 const Listing = require('./models/listing.js');
 const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
+const wrapAsync = require('./utils/wrapAsync.js');
+const ExpressError = require('./utils/ExpressError.js');
 
 const app = express();
 const hostname = '127.0.0.1';
@@ -28,7 +30,7 @@ async function main() {
     await mongoose.connect(mongoURL);
 }
 main()
-    .then(res => console.log("connected"))
+    .then(res => console.log("Database connected"))
     .catch(err => console.log(err));
 
 //-------------------------------------------------------------------------
@@ -64,56 +66,85 @@ app.get('/', (req, res) => {
 // Crude Operation / Routing
 
 // GET /listings - all listings Index route
-app.get('/listings', async (req, res) => {
+app.get('/listings', wrapAsync(async (req, res) => {
     const allListing = await Listing.find({});
     res.render('listings/index.ejs', { allListing });
-});
+}));
 
 // Create : New and Create Ruote
 // GET /Listings/new - to form
 app.get('/listings/new', (req, res) => {
     res.render('listings/new.ejs');
 });
+
 // POST /listings
-app.post('/listings', async (req, res) => {
-    // let { title, des, img, price, location, country } = req.body;
-    const newListing = new Listing(req.body.listing);
-    console.log("New post added : ", newListing);
-    await newListing.save();
-    // console.log(newListing);
-    res.redirect(302, "/listings");
-});
+app.post('/listings',
+    wrapAsync(async (req, res, next) => {
+        // let { title, des, img, price, location, country } = req.body;
+        if (!req.body.listing) {
+            throw new ExpressError(400, "Send valid data for listing");
+        }
+        const newListing = new Listing(req.body.listing);
+        console.log("New post added : ", newListing);
+        await newListing.save();
+        // console.log(newListing);
+        res.redirect("/listings");
+    }));
 
 // GET /listings/:id - Read show route
-app.get('/listings/:id', async (req, res) => {
+app.get('/listings/:id', wrapAsync(async (req, res, next) => {
     let { id } = req.params;
     const listing = await Listing.findById(id);
+    if (!listing) {
+        return next(new ExpressError(404, "Listing not found"));
+    }
     res.render('listings/show.ejs', { listing });
-});
+}));
 
 // Update: Edit and Update Route
 // GET /listings/:id/edit -> edit form
-app.get("/listings/:id/edit", async (req, res) => {
+app.get("/listings/:id/edit", wrapAsync(async (req, res, next) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
+    if (!listing) {
+        return next(new ExpressError(404, "Listing not found"));
+    }
     res.render("listings/edit.ejs", { listing });
-});
+}));
 
 // Update route
-app.put('/listings/:id', async (req, res) => {
+app.put('/listings/:id', wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    if (!req.body.listing) {
+        throw new ExpressError(400, "Send valid response");
+    }
     // console.log(await Listing.findById(id));
-    res.redirect(302, `/listings/${id}`);
-});
+    res.redirect(`/listings/${id}`);
+}));
 
 // Delete : delete the post
 // DELETE //listings/:id
-app.delete('/listings/:id', async (req, res) => {
+app.delete('/listings/:id', wrapAsync(async (req, res) => {
     let { id } = req.params;
     let deletedlist = await Listing.findByIdAndDelete(id);
     console.log("Deleted post : ", deletedlist);
-    res.redirect(302, '/listings');
+    res.redirect('/listings');
+}));
+
+//-------------------------------------------------------------------------
+
+// // This will run for any route that hasn't been matched above
+// app.all("*", (req, res, next) => {
+//     next(new ExpressError(404, "Page Not Found"));
+// });
+
+// Error Handling Middleware
+app.use((err, req, res, next) => {
+    // res.send("something went wrong");
+    let { statusCode = 500, message = "Something went wrong!" } = err;
+    // res.status(statusCode).send(message);
+    res.status(statusCode).render("error.ejs", { err });
 });
 
 //-------------------------------------------------------------------------
