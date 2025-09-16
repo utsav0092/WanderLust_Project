@@ -7,6 +7,7 @@ const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
 const wrapAsync = require('./utils/wrapAsync.js');
 const ExpressError = require('./utils/ExpressError.js');
+const { listingSchema } = require('./schema.js');
 
 const app = express();
 const hostname = '127.0.0.1';
@@ -58,6 +59,20 @@ main()
 // });
 
 //-------------------------------------------------------------------------
+// Schema validation using middleware
+const validateListing = (req, res, next) => {
+    let { error } = listingSchema.validate(req.body);
+    // console.log(error);
+    let errMsg = error.details.map((el) => el.message).join(", ");
+    if (error) {
+        throw new ExpressError(400, errMsg);
+    }
+    else {
+        next();
+    }
+};
+
+//-------------------------------------------------------------------------
 
 app.get('/', (req, res) => {
     res.send("Hello To Home Page");
@@ -79,11 +94,12 @@ app.get('/listings/new', (req, res) => {
 
 // POST /listings
 app.post('/listings',
+    validateListing,
     wrapAsync(async (req, res, next) => {
         // let { title, des, img, price, location, country } = req.body;
-        if (!req.body.listing) {
-            throw new ExpressError(400, "Send valid data for listing");
-        }
+        // if (!req.body.listing) {
+        //     throw new ExpressError(400, "Send valid data for listing");
+        // }
         const newListing = new Listing(req.body.listing);
         console.log("New post added : ", newListing);
         await newListing.save();
@@ -101,7 +117,6 @@ app.get('/listings/:id', wrapAsync(async (req, res, next) => {
     res.render('listings/show.ejs', { listing });
 }));
 
-// Update: Edit and Update Route
 // GET /listings/:id/edit -> edit form
 app.get("/listings/:id/edit", wrapAsync(async (req, res, next) => {
     let { id } = req.params;
@@ -113,17 +128,16 @@ app.get("/listings/:id/edit", wrapAsync(async (req, res, next) => {
 }));
 
 // Update route
-app.put('/listings/:id', wrapAsync(async (req, res) => {
+app.put('/listings/:id', validateListing, wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndUpdate(id, { ...req.body.listing });
-    if (!req.body.listing) {
-        throw new ExpressError(400, "Send valid response");
-    }
+    // if (!req.body.listing) {
+    //     throw new ExpressError(400, "Send valid response");
+    // }
     // console.log(await Listing.findById(id));
     res.redirect(`/listings/${id}`);
 }));
 
-// Delete : delete the post
 // DELETE //listings/:id
 app.delete('/listings/:id', wrapAsync(async (req, res) => {
     let { id } = req.params;
