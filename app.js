@@ -1,4 +1,4 @@
-// Reguler setup
+// Reguler setup 
 const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
@@ -7,8 +7,10 @@ const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
 const wrapAsync = require('./utils/wrapAsync.js');
 const ExpressError = require('./utils/ExpressError.js');
-const { listingSchema } = require('./schema.js');
+const { listingSchema, reviewSchema } = require('./schema.js');
+const Review = require('./models/review.js');
 
+// Express app setup
 const app = express();
 const hostname = '127.0.0.1';
 const port = 8080;
@@ -62,6 +64,18 @@ main()
 // Schema validation using middleware
 const validateListing = (req, res, next) => {
     let { error } = listingSchema.validate(req.body);
+    // console.log(error);
+    let errMsg = error.details.map((el) => el.message).join(", ");
+    if (error) {
+        throw new ExpressError(400, errMsg);
+    }
+    else {
+        next();
+    }
+
+};
+const validateReview = (req, res, next) => {
+    let { error } = reviewSchema.validate(req.body);
     // console.log(error);
     let errMsg = error.details.map((el) => el.message).join(", ");
     if (error) {
@@ -144,6 +158,19 @@ app.delete('/listings/:id', wrapAsync(async (req, res) => {
     let deletedlist = await Listing.findByIdAndDelete(id);
     console.log("Deleted post : ", deletedlist);
     res.redirect('/listings');
+}));
+
+// Review Routes
+//POST /listings/:id/reviews
+app.post("/listings/:id/reviews", validateReview, wrapAsync(async (req, res) => {
+    let listing = await Listing.findById(req.params.id);
+    let newReview = new Review(req.body.review);
+    listing.reviews.push(newReview);
+    await newReview.save();
+    await listing.save();
+    console.log("new response saved");
+    res.send("new response saved");
+    res.redirect(`/listings/${listing._id}`);
 }));
 
 //-------------------------------------------------------------------------
