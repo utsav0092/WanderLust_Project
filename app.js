@@ -65,11 +65,10 @@ main()
 const validateListing = (req, res, next) => {
     let { error } = listingSchema.validate(req.body);
     // console.log(error);
-    let errMsg = error.details.map((el) => el.message).join(", ");
     if (error) {
+        let errMsg = error.details.map((el) => el.message).join(", ");
         throw new ExpressError(400, errMsg);
-    }
-    else {
+    } else {
         next();
     }
 
@@ -77,11 +76,10 @@ const validateListing = (req, res, next) => {
 const validateReview = (req, res, next) => {
     let { error } = reviewSchema.validate(req.body);
     // console.log(error);
-    let errMsg = error.details.map((el) => el.message).join(", ");
     if (error) {
+        let errMsg = error.details.map((el) => el.message).join(", ");
         throw new ExpressError(400, errMsg);
-    }
-    else {
+    } else {
         next();
     }
 };
@@ -124,7 +122,7 @@ app.post('/listings',
 // GET /listings/:id - Read show route
 app.get('/listings/:id', wrapAsync(async (req, res, next) => {
     let { id } = req.params;
-    const listing = await Listing.findById(id);
+    const listing = await Listing.findById(id).populate("reviews");
     if (!listing) {
         return next(new ExpressError(404, "Listing not found"));
     }
@@ -165,12 +163,19 @@ app.delete('/listings/:id', wrapAsync(async (req, res) => {
 app.post("/listings/:id/reviews", validateReview, wrapAsync(async (req, res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
-    listing.reviews.push(newReview);
     await newReview.save();
+    listing.reviews.push(newReview._id);
     await listing.save();
-    console.log("new response saved");
-    res.send("new response saved");
     res.redirect(`/listings/${listing._id}`);
+}));
+
+// Review Delete Route
+// DELETE /listings/:id/reviews/:reviewId
+app.delete("/listings/:id/reviews/:reviewId", wrapAsync(async (req, res) => {
+    let { id, reviewId } = req.params;
+    await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
+    await Review.findByIdAndDelete(reviewId);
+    res.redirect(`/listings/${id}`);
 }));
 
 //-------------------------------------------------------------------------
