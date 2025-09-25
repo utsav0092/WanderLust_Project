@@ -5,6 +5,8 @@ const path = require('path');
 // const Listing = require('./models/listing.js');
 const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
+const session = require('express-session');
+const flash = require('connect-flash');
 // const wrapAsync = require('./utils/wrapAsync.js');
 // const ExpressError = require('./utils/ExpressError.js');
 // const { listingSchema, reviewSchema } = require('./schema.js');
@@ -16,7 +18,7 @@ const reviews = require('./routes/review.js');
 // Express app setup
 const app = express();
 const hostname = '127.0.0.1';
-const port = 8080;
+const port = 3000;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -41,10 +43,34 @@ main()
 
 //-------------------------------------------------------------------------
 
+// Session
+const sessionOptions = {
+    secret: 'thisshouldbeabettersecret!',
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+        expires: Date.now() + 1000 * 60 * 60 * 24 * 7, // 1 week
+        maxAge: 1000 * 60 * 60 * 24 * 7, // 1 week
+        // secure: true, // only works on https
+        httpOnly: true, // JS on client side cannot access the cookie
+    }
+};
+
+//-------------------------------------------------------------------------
+
 // Endpoints / Routes
-// app.get('/', (req, res) => {
-//     res.send("Hello world");
-// });
+app.get('/', (req, res) => {
+    res.send("Hello world this is Root here");
+});
+
+//-------------------------------------------------------------------------
+
+app.use(session(sessionOptions));
+
+// Flash setup
+app.use(flash());
+
+//-------------------------------------------------------------------------
 
 // For sample input
 // app.get('/testListing', async (req, res) => {
@@ -65,6 +91,13 @@ main()
 
 //-------------------------------------------------------------------------
 
+// Middleware to pass flash messages to all templates
+app.use((req, res, next) => {
+    res.locals.success = req.flash('success');
+    res.locals.error = req.flash('error');
+    next();
+});
+
 //-------------------------------------------------------------------------
 
 // Listing Routes
@@ -76,10 +109,11 @@ app.use('/listings/:id/reviews', reviews);
 
 //-------------------------------------------------------------------------
 
-// // This will run for any route that hasn't been matched above
-// app.all("*", (req, res, next) => {
-//     next(new ExpressError(404, "Page Not Found"));
-// });
+// This will run for any route that hasn't been matched above
+app.all("*", (req, res, next) => {
+    const ExpressError = require('./utils/ExpressError.js');
+    next(new ExpressError(404, "Page Not Found"));
+});
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

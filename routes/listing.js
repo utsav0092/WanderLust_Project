@@ -45,6 +45,7 @@ router.post('/',
         // }
         const newListing = new Listing(req.body.listing);
         console.log("New post added : ", newListing);
+        req.flash('success', 'Successfully made a new listing!');
         await newListing.save();
         // console.log(newListing);
         res.redirect("/listings");
