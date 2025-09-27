@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const wrapAsync = require('../utils/wrapAsync.js');
 const ExpressError = require('../utils/ExpressError.js');
-const { listingSchema, reviewSchema } = require('../schema.js');
+const { listingSchema } = require('../schema.js');
 const Listing = require('../models/listing.js');
 
 // router.get('/', (req, res) => {
@@ -56,7 +56,9 @@ router.get('/:id', wrapAsync(async (req, res, next) => {
     let { id } = req.params;
     const listing = await Listing.findById(id).populate("reviews");
     if (!listing) {
-        return next(new ExpressError(404, "Listing not found"));
+        // return next(new ExpressError(404, "Listing not found"));
+        req.flash('error', 'Cannot find that listing!');
+        return res.redirect('/listings');
     }
     res.render('listings/show.ejs', { listing });
 }));
@@ -66,7 +68,8 @@ router.get("/:id/edit", wrapAsync(async (req, res, next) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
     if (!listing) {
-        return next(new ExpressError(404, "Listing not found"));
+        req.flash('error', 'Cannot find that listing!');
+        return res.redirect('/listings');
     }
     res.render("listings/edit.ejs", { listing });
 }));
@@ -79,6 +82,7 @@ router.put('/:id', validateListing, wrapAsync(async (req, res) => {
     //     throw new ExpressError(400, "Send valid response");
     // }
     // console.log(await Listing.findById(id));
+    req.flash('success', 'Successfully updated listing!');
     res.redirect(`/listings/${id}`);
 }));
 
@@ -87,6 +91,7 @@ router.delete('/:id', wrapAsync(async (req, res) => {
     let { id } = req.params;
     let deletedlist = await Listing.findByIdAndDelete(id);
     console.log("Deleted post : ", deletedlist);
+    req.flash('success', 'Successfully deleted a listing!');
     res.redirect('/listings');
 }));
 

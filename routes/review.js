@@ -4,7 +4,7 @@ const Listing = require('../models/listing.js');
 const Review = require('../models/review.js');
 const wrapAsync = require('../utils/wrapAsync.js');
 const ExpressError = require('../utils/ExpressError.js');
-const { listingSchema, reviewSchema } = require('../schema.js');
+const { reviewSchema } = require('../schema.js');
 
 // Validation middleware for reviews
 const validateReview = (req, res, next) => {
@@ -27,6 +27,7 @@ router.post("/", validateReview, wrapAsync(async (req, res) => {
     await newReview.save();
     listing.reviews.push(newReview._id);
     await listing.save();
+    req.flash('success', 'Created new review!');
     res.redirect(`/listings/${listing._id}`);
 }));
 
@@ -36,6 +37,7 @@ router.delete("/:reviewId", wrapAsync(async (req, res) => {
     let { id, reviewId } = req.params;
     await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
     await Review.findByIdAndDelete(reviewId);
+    req.flash('success', 'Successfully deleted a review!');
     res.redirect(`/listings/${id}`);
 }));
 
