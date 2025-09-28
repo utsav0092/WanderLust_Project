@@ -120,6 +120,52 @@ body {
     transform: scaleX(1);
 }
 
+/* Signup button styling */
+.signup-btn {
+    background: linear-gradient(45deg, var(--primary-color), #ff6b6b);
+    color: white !important;
+    border-radius: 25px;
+    padding: 8px 20px !important;
+    margin-left: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(254, 66, 77, 0.3);
+    transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+    border: 2px solid transparent;
+}
+
+.signup-btn::after {
+    display: none; /* Remove the underline effect for signup button */
+}
+
+.signup-btn:hover {
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(254, 66, 77, 0.4);
+    background: linear-gradient(45deg, #ff6b6b, var(--primary-color));
+}
+
+.signup-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(254, 66, 77, 0.3);
+}
+
+.signup-btn i {
+    font-size: 1rem;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 767.98px) {
+    .signup-btn {
+        margin-top: 10px;
+        margin-left: 0;
+        text-align: center;
+        display: block;
+        width: fit-content;
+    }
+}
+
 /*----------------------------- Navbar section ---------------------------*/
 
 /*----------------------------- footer section ---------------------------*/

@@ -117,15 +117,15 @@ app.use((req, res, next) => {
 //-------------------------------------------------------------------------
 // Demo User for testing purpose
 
-app.get('/demouser', async (req, res) => {
-    const fakeuser = new User({
-        email: 'fakeuser@example.com',
-        username: 'fakeuser',
-    });
-    let registeredUser = await User.register(fakeuser, 'chotaPassword123')
-    // register method comes from passport-local-mongoose
-    res.send(registeredUser);
-});
+// app.get('/demouser', async (req, res) => {
+//     const fakeuser = new User({
+//         email: 'fakeuser@example.com',
+//         username: 'fakeuser',
+//     });
+//     let registeredUser = await User.register(fakeuser, 'chotaPassword123')
+//     // register method comes from passport-local-mongoose
+//     res.send(registeredUser);
+// });
 
 //-------------------------------------------------------------------------
 // Listing Routes

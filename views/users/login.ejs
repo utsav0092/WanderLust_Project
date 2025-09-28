@@ -1,0 +1,272 @@
+<% layout('/layouts/boilerplate.ejs') %>
+
+    <div class="container-fluid">
+        <div class="row justify-content-center mt-5">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+                <div class="login-card">
+                    <!-- Header Section -->
+                    <div class="text-center mb-4">
+                        <i class="fa-regular fa-compass login-icon"></i>
+                        <h2 class="login-title">Welcome Back</h2>
+                        <p class="login-subtitle">Login to WonderLust</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form action="/login" method="POST" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-user me-2"></i>Username
+                            </label>
+                            <input type="text" class="form-control login-input" id="username" name="username"
+                                placeholder="Enter your username" required>
+                            <div class="invalid-feedback">
+                                Please provide a valid username.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                            <input type="password" class="form-control login-input" id="password" name="password"
+                                placeholder="Enter your password" required>
+                            <div class="invalid-feedback">
+                                Please provide a valid password.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn login-btn w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </form>
+
+                    <!-- Divider -->
+                    <div class="login-divider">
+                        <span>or</span>
+                    </div>
+
+                    <!-- Signup Link -->
+                    <div class="text-center">
+                        <p class="signup-link-text">Don't have an account?</p>
+                        <a href="/signup" class="signup-link">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Login specific styles */
+        .login-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(254, 66, 77, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-icon {
+            color: var(--primary-color, #fe424d);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .login-title {
+            color: #222222;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .login-subtitle {
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label i {
+            color: var(--primary-color, #fe424d);
+            width: 16px;
+        }
+
+        .login-input {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .login-input:focus {
+            border-color: var(--primary-color, #fe424d);
+            box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .login-btn {
+            background: linear-gradient(45deg, var(--primary-color, #fe424d), #ff6b6b);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(254, 66, 77, 0.3);
+            transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(254, 66, 77, 0.4);
+            background: linear-gradient(45deg, #ff6b6b, var(--primary-color, #fe424d));
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .login-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .login-divider span {
+            background: white;
+            color: #666;
+            padding: 0 1rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .signup-link-text {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .signup-link {
+            color: var(--primary-color, #fe424d);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .signup-link:hover {
+            color: #ff6b6b;
+            transform: translateY(-1px);
+            text-shadow: 0 2px 4px rgba(254, 66, 77, 0.2);
+        }
+
+        .signup-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .signup-link:hover i {
+            transform: translateX(2px);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+
+            .login-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Form validation styles */
+        .was-validated .form-control:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid {
+            border-color: #28a745;
+        }
+    </style>
+
+    <script>
+        // Bootstrap form validation
+        (function () {
+            'use strict';
+            window.addEventListener('load', function () {
+                var forms = document.getElementsByClassName('needs-validation');
+                var validation = Array.prototype.filter.call(forms, function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (form.checkValidity() === false) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            }, false);
+        })();
+    </script>
