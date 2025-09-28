@@ -11,9 +11,14 @@ const flash = require('connect-flash');
 // const ExpressError = require('./utils/ExpressError.js');
 // const { listingSchema, reviewSchema } = require('./schema.js');
 // const Review = require('./models/review.js');
+const passport = require('passport');
+const LocalStrategy = require('passport-local');
+const User = require('./models/user.js');
 
+// Routes
 const listings = require('./routes/listing.js');
 const reviews = require('./routes/review.js');
+const userRoutes = require('./routes/user.js');
 
 // Express app setup
 const app = express();
@@ -65,10 +70,21 @@ app.get('/', (req, res) => {
 
 //-------------------------------------------------------------------------
 
+// Session and Flash configuration
 app.use(session(sessionOptions));
 
 // Flash setup
 app.use(flash());
+
+//-------------------------------------------------------------------------
+
+// Passport setup
+app.use(passport.initialize());  // initialize passport
+app.use(passport.session()); // use passport to manage session
+passport.use(new LocalStrategy(User.authenticate())); // use static authenticate method of model in LocalStrategy
+
+passport.serializeUser(User.serializeUser()); // how to store user in session
+passport.deserializeUser(User.deserializeUser()); // how to get user from session
 
 //-------------------------------------------------------------------------
 
@@ -99,13 +115,29 @@ app.use((req, res, next) => {
 });
 
 //-------------------------------------------------------------------------
+// Demo User for testing purpose
 
+app.get('/demouser', async (req, res) => {
+    const fakeuser = new User({
+        email: 'fakeuser@example.com',
+        username: 'fakeuser',
+    });
+    let registeredUser = await User.register(fakeuser, 'chotaPassword123')
+    // register method comes from passport-local-mongoose
+    res.send(registeredUser);
+});
+
+//-------------------------------------------------------------------------
 // Listing Routes
 app.use('/listings', listings);
 
 //------------------------------------------------------------------------- 
 // Review Routes
 app.use('/listings/:id/reviews', reviews);
+
+//-------------------------------------------------------------------------
+// User Routes
+app.use('/', userRoutes);
 
 //-------------------------------------------------------------------------
 
