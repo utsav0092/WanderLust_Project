@@ -107,10 +107,11 @@ passport.deserializeUser(User.deserializeUser()); // how to get user from sessio
 
 //-------------------------------------------------------------------------
 
-// Middleware to pass flash messages to all templates
+// Middleware to pass flash messages and current user to all templates
 app.use((req, res, next) => {
     res.locals.success = req.flash('success');
     res.locals.error = req.flash('error');
+    res.locals.currUser = req.user; // Make current user available to all templates
     next();
 });
 

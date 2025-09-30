@@ -4,6 +4,7 @@ const wrapAsync = require('../utils/wrapAsync.js');
 const ExpressError = require('../utils/ExpressError.js');
 const { listingSchema } = require('../schema.js');
 const Listing = require('../models/listing.js');
+const { isLoggedIn } = require('../middleware.js');
 
 // router.get('/', (req, res) => {
 //     res.send("Hello To Home Page");
@@ -31,7 +32,18 @@ router.get('/', wrapAsync(async (req, res) => {
 
 // Create : New and Create Ruote
 // GET /Listings/new - to form
-router.get('/new', (req, res) => {
+router.get('/new', isLoggedIn, (req, res) => {  // added isLoggedIn middleware
+    // console.log("=== DEBUG INFO ===");
+    // console.log("req.user:", req.user);
+    // console.log("req.isAuthenticated():", req.isAuthenticated());
+    // console.log("Session ID:", req.sessionID);
+    // console.log("Session:", req.session);
+    // console.log("==================");
+
+    // if (!req.isAuthenticated()) { // isAuthenticated method comes from passport
+    //     req.flash('error', 'You must be logged in first!');
+    //     return res.redirect('/login');
+    // }
     res.render('listings/new.ejs');
 });
 
@@ -64,7 +76,7 @@ router.get('/:id', wrapAsync(async (req, res, next) => {
 }));
 
 // GET /listings/:id/edit -> edit form
-router.get("/:id/edit", wrapAsync(async (req, res, next) => {
+router.get("/:id/edit", isLoggedIn, wrapAsync(async (req, res, next) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
     if (!listing) {
@@ -75,7 +87,7 @@ router.get("/:id/edit", wrapAsync(async (req, res, next) => {
 }));
 
 // Update route
-router.put('/:id', validateListing, wrapAsync(async (req, res) => {
+router.put('/:id', isLoggedIn, validateListing, wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndUpdate(id, { ...req.body.listing });
     // if (!req.body.listing) {
@@ -87,7 +99,7 @@ router.put('/:id', validateListing, wrapAsync(async (req, res) => {
 }));
 
 // DELETE //listings/:id
-router.delete('/:id', wrapAsync(async (req, res) => {
+router.delete('/:id', isLoggedIn, wrapAsync(async (req, res) => {
     let { id } = req.params;
     let deletedlist = await Listing.findByIdAndDelete(id);
     console.log("Deleted post : ", deletedlist);

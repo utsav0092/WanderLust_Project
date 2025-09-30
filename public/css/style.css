@@ -136,7 +136,8 @@ body {
 }
 
 .signup-btn::after {
-    display: none; /* Remove the underline effect for signup button */
+    display: none;
+    /* Remove the underline effect for signup button */
 }
 
 .signup-btn:hover {
@@ -155,14 +156,120 @@ body {
     font-size: 1rem;
 }
 
+/* Login button styling */
+.login-btn {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white !important;
+    border-radius: 25px;
+    padding: 8px 20px !important;
+    margin-right: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+    border: 2px solid transparent;
+}
+
+.login-btn::after {
+    display: none;
+    /* Remove the underline effect for login button */
+}
+
+.login-btn:hover {
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+    background: linear-gradient(45deg, #0056b3, #007bff);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.login-btn i {
+    font-size: 1rem;
+}
+
+/* Logout button styling */
+.logout-btn {
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    color: white !important;
+    border-radius: 25px;
+    padding: 8px 20px !important;
+    margin-left: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+    transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+    border: 2px solid transparent;
+}
+
+.logout-btn::after {
+    display: none; /* Remove the underline effect for logout button */
+}
+
+.logout-btn:hover {
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+    background: linear-gradient(45deg, #c82333, #dc3545);
+}
+
+.logout-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.logout-btn i {
+    font-size: 1rem;
+}
+
+/* Welcome message styling */
+.navbar-text {
+    color: var(--text-color-dark, #222222) !important;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(254, 66, 77, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-text i {
+    color: var(--primary-color, #fe424d);
+    margin-right: 8px;
+}
+
 /* Responsive adjustments for mobile */
 @media (max-width: 767.98px) {
-    .signup-btn {
+    .login-btn,
+    .signup-btn,
+    .logout-btn {
         margin-top: 10px;
         margin-left: 0;
+        margin-right: 0;
         text-align: center;
         display: block;
         width: fit-content;
+    }
+
+    .login-btn {
+        margin-bottom: 10px;
+    }
+    
+    .navbar-text {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-right: 0 !important;
+        text-align: center;
+        font-size: 0.9rem;
+        padding: 6px 12px;
     }
 }
 

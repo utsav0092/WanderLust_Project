@@ -2,20 +2,28 @@ const express = require('express');
 const router = express.Router();
 const User = require('../models/user.js');
 const wrapAsync = require('../utils/wrapAsync');
+const passport = require('passport');
 
 router.get('/signup', (req, res) => {
     // res.send("User Signup Route");
     res.render('users/signup.ejs');
 });
 
-router.post('/signup', wrapAsync(async (req, res) => {
+router.post('/signup', wrapAsync(async (req, res, next) => {
     try {
         let { email, username, password } = req.body;
         const newUser = new User({ email, username });
         let registeredUser = await User.register(newUser, password);
         console.log(registeredUser);
-        req.flash('success', 'Welcome to WonderLust!');
-        res.redirect('/listings');
+
+        // Automatically log in the user after successful signup
+        req.login(registeredUser, (err) => {
+            if (err) {
+                return next(err);
+            }
+            req.flash('success', 'Welcome to WonderLust!');
+            res.redirect('/listings');
+        });
     } catch (error) {
         console.error(error);
         req.flash('error', 'A user with the given username or email already exists.');
@@ -33,7 +41,23 @@ router.post('/login', passport.authenticate('local',
         failureRedirect: '/login',
         failureFlash: true
     }), async (req, res) => {
-        res.send('welcome back!');
+        // console.log("=== LOGIN SUCCESS ===");
+        // console.log("Logged in user:", req.user);
+        // console.log("Session ID:", req.sessionID);
+        // console.log("====================");
+
+        req.flash('success', 'Welcome back to WonderLust!');
+        res.redirect('/listings');
     });
+
+router.get('/logout', (req, res, next) => {
+    req.logout((err) => {
+        if (err) {
+            return next(err);
+        }
+        req.flash('success', 'You have logged out successfully.');
+        res.redirect('/listings');
+    });
+});
 
 module.exports = router;

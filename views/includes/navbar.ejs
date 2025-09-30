@@ -11,9 +11,21 @@
                 <a class="nav-link" href="/listings/new">Add New Listing</a>
             </div>
             <div class="navbar-nav ms-auto">
-                <a class="nav-link signup-btn" href="/signup">
-                    <i class="fas fa-user-plus me-1"></i>Sign Up
-                </a>
+                <% if(!currUser) { %>
+                    <a class="nav-link login-btn" href="/login">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </a>
+                    <a class="nav-link signup-btn" href="/signup">
+                        <i class="fas fa-user-plus me-1"></i>Sign Up
+                    </a>
+                    <% } else { %>
+                        <span class="navbar-text me-3">
+                            <i class="fas fa-user me-1"></i>Welcome, <%= currUser.username %>!
+                        </span>
+                        <a class="nav-link logout-btn" href="/logout">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </a>
+                        <% } %>
             </div>
         </div>
     </div>
