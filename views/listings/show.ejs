@@ -9,50 +9,62 @@
         <% } %>
             <% layout("layouts/boilerplate.ejs") %>
 
-                        <body>
-                            <div class="container my-5">
-                                <div class.blade.php" row justify-content-center">
-                                    <div class="col-xl-10">
-                                        <div class="row g-5">
-                                            <div class="col-md-6 animate-on-load">
-                                                <img src="<%= listing.img %>" alt="Listing Image"
-                                                    class="img-fluid rounded-4 shadow-lg"
-                                                    style="object-fit: cover; width: 100%; height: 100%;">
-                                            </div>
+                <body>
+                    <div class="container my-5">
+                        <div class.blade.php" row justify-content-center">
+                            <div class="col-xl-10">
+                                <div class="row g-5">
+                                    <div class="col-md-6 animate-on-load">
+                                        <img src="<%= listing.img %>" alt="Listing Image"
+                                            class="img-fluid rounded-4 shadow-lg"
+                                            style="object-fit: cover; width: 100%; height: 100%;">
+                                    </div>
 
-                                            <div class="col-md-6 d-flex flex-column">
-                                                <div class="animate-on-load">
-                                                    <h1 class="display-4">
-                                                        <%= listing.title %>
-                                                    </h1>
-                                                    <p class="h5 text-muted fw-light mb-4">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                            fill="currentColor" class="bi bi-geo-alt-fill"
-                                                            viewBox="0 0 16 16" style="margin-top: -4px;">
-                                                            <path
-                                                                d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
-                                                        </svg>
-                                                        <%= listing.location %>, <%= listing.country %>
-                                                    </p>
-                                                </div>
+                                    <div class="col-md-6 d-flex flex-column">
+                                        <div class="animate-on-load">
+                                            <h1 class="display-4">
+                                                <%= listing.title %>
+                                            </h1>
+                                            <p class="h5 text-muted fw-light mb-4">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                    fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16"
+                                                    style="margin-top: -4px;">
+                                                    <path
+                                                        d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                                                </svg>
+                                                <%= listing.location %>, <%= listing.country %>
+                                            </p>
+                                        </div>
 
-                                                <hr class="animate-on-load">
+                                        <hr class="animate-on-load">
 
-                                                <p class="lead animate-on-load">
-                                                    <%= listing.des %>
-                                                </p>
+                                        <p class="lead animate-on-load">
+                                            <b><i>
+                                                    <% if (listing.owner && listing.owner.username) { %>
+                                                        <%= listing.owner.username %>
+                                                            <% } else { %>
+                                                                Anonymous User
+                                                                <% } %>
+                                                </i></b>
+                                            <br>
+                                            <br>
+                                            <%= listing.des %>
+                                        </p>
 
-                                                <ul class="list-unstyled my-4 lh-lg animate-on-load">
-                                                    <li><b>ID:</b> <span class="text-muted">
-                                                            <%= listing._id %>
-                                                        </span></li>
-                                                </ul>
+                                        <ul class="list-unstyled my-4 lh-lg animate-on-load">
+                                            <li><b>ID:</b> <span class="text-muted">
+                                                    <%= listing._id %>
+                                                </span></li>
+                                        </ul>
 
-                                                <div class="p-3 bg-light rounded-3 animate-on-load">
-                                                    <h3 class="fw-bold">&#8377;<%= listing.price.toLocaleString("en-IN")
-                                                            %> / <span class="fw-light">night</span></h3>
-                                                </div>
+                                        <div class="p-3 bg-light rounded-3 animate-on-load">
+                                            <h3 class="fw-bold">&#8377;<%= listing.price.toLocaleString("en-IN") %> /
+                                                    <span class="fw-light">night</span></h3>
+                                        </div>
 
+                                        <%# for authorization of edit and delete only owner can edit or delete %>
+                                            <% if (currUser && listing.owner && currUser._id.equals(listing.owner._id))
+                                                { %>
                                                 <div class="mt-auto pt-4 animate-on-load">
                                                     <a href="/listings/<%= listing._id %>/edit">
                                                         <button class="btn btn-dark btn-lg">Edit this Post</button>
@@ -71,156 +83,155 @@
                                                             class="btn btn-secondary ms-1">Cancel</button>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
+                                                <% } %>
+
                                     </div>
                                 </div>
                             </div>
-                            <hr>
-                            <!-- Review Section -->
-                            <div class="row justify-content-center my-5">
-                                <div class="col-lg-7">
-                                    <div class="card shadow-lg border-0 mb-5">
-                                        <div class="card-body p-4">
-                                            <h3 class="mb-4 fw-bold text-primary">Leave a Review</h3>
-                                            <form action="/listings/<%= listing._id %>/reviews" method="post"
-                                                class="needs-validation" novalidate>
-                                                <div class="mb-3">
-                                                    <label class="form-label fw-semibold" for="Rating">Rating</label>
-                                                    <input class="form-range" type="range" id="Rating" min="1" max="5"
-                                                        name="review[rating]" style="width: 100%;">
-                                                    <div class="d-flex justify-content-between small text-muted">
-                                                        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
-                                                    </div>
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label class="form-label fw-semibold"
-                                                        for="Comments">Comments</label>
-                                                    <textarea required id="Comments" cols="30" rows="4"
-                                                        name="review[comment]" class="form-control"
-                                                        placeholder="Share your experience..."></textarea>
-                                                    <div class="invalid-feedback mb-2">Please add some comments for
-                                                        review</div>
-                                                </div>
-                                                <button class="btn btn-primary px-4">Submit Review</button>
-                                            </form>
+                        </div>
+                    </div>
+                    <hr>
+                    <!-- Review Section -->
+                    <div class="row justify-content-center my-5">
+                        <div class="col-lg-7">
+                            <div class="card shadow-lg border-0 mb-5">
+                                <div class="card-body p-4">
+                                    <h3 class="mb-4 fw-bold text-primary">Leave a Review</h3>
+                                    <form action="/listings/<%= listing._id %>/reviews" method="post"
+                                        class="needs-validation" novalidate>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="Rating">Rating</label>
+                                            <input class="form-range" type="range" id="Rating" min="1" max="5"
+                                                name="review[rating]" style="width: 100%;">
+                                            <div class="d-flex justify-content-between small text-muted">
+                                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="card shadow-sm border-0">
-                                        <div class="card-body p-4">
-                                            <h4 class="fw-bold mb-4 text-secondary">All Reviews</h4>
-                                            <div class="row g-4">
-                                                <% // Filter out null/undefined reviews for safe rendering const
-                                                    validReviews=listing.reviews.filter(r=> r);
-                                                    if(validReviews.length === 0) {
-                                                    %>
-                                                    <div class="col-12 text-center text-muted">No reviews yet. Be the
-                                                        first to review!</div>
-                                                    <% } %>
-                                                        <% for(let review of validReviews) { if(!review) continue; %>
-                                                            <div class="col-md-6">
-                                                                <div class="card h-100 border-0 shadow-sm">
-                                                                    <div class="card-body d-flex flex-column">
-                                                                        <div class="d-flex align-items-center mb-2">
-                                                                            <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff&size=40"
-                                                                                alt="Avatar" class="rounded-circle me-2"
-                                                                                width="40" height="40">
-                                                                            <div>
-                                                                                <span
-                                                                                    class="fw-semibold">Anonymous</span>
-                                                                                <span
-                                                                                    class="badge bg-warning text-dark ms-2">⭐
-                                                                                    <%= review.rating %></span>
-                                                                            </div>
-                                                                        </div>
-                                                                        <p class="card-text flex-grow-1 text-secondary">
-                                                                            <%= review.comment %>
-                                                                        </p>
-                                                                        <form
-                                                                            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=delete"
-                                                                            method="post" class="mt-2 align-self-end">
-                                                                            <button
-                                                                                class="btn btn-sm btn-outline-danger">Delete</button>
-                                                                        </form>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="Comments">Comments</label>
+                                            <textarea required id="Comments" cols="30" rows="4" name="review[comment]"
+                                                class="form-control" placeholder="Share your experience..."></textarea>
+                                            <div class="invalid-feedback mb-2">Please add some comments for
+                                                review</div>
+                                        </div>
+                                        <button class="btn btn-primary px-4">Submit Review</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="card shadow-sm border-0">
+                                <div class="card-body p-4">
+                                    <h4 class="fw-bold mb-4 text-secondary">All Reviews</h4>
+                                    <div class="row g-4">
+                                        <% // Filter out null/undefined reviews for safe rendering const
+                                            validReviews=listing.reviews.filter(r=> r);
+                                            if(validReviews.length === 0) {
+                                            %>
+                                            <div class="col-12 text-center text-muted">No reviews yet. Be the
+                                                first to review!</div>
+                                            <% } %>
+                                                <% for(let review of validReviews) { if(!review) continue; %>
+                                                    <div class="col-md-6">
+                                                        <div class="card h-100 border-0 shadow-sm">
+                                                            <div class="card-body d-flex flex-column">
+                                                                <div class="d-flex align-items-center mb-2">
+                                                                    <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff&size=40"
+                                                                        alt="Avatar" class="rounded-circle me-2"
+                                                                        width="40" height="40">
+                                                                    <div>
+                                                                        <span class="fw-semibold">Anonymous</span>
+                                                                        <span class="badge bg-warning text-dark ms-2">⭐
+                                                                            <%= review.rating %>
+                                                                        </span>
                                                                     </div>
                                                                 </div>
+                                                                <p class="card-text flex-grow-1 text-secondary">
+                                                                    <%= review.comment %>
+                                                                </p>
+                                                                <form
+                                                                    action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=delete"
+                                                                    method="post" class="mt-2 align-self-end">
+                                                                    <button
+                                                                        class="btn btn-sm btn-outline-danger">Delete</button>
+                                                                </form>
                                                             </div>
-                                                            <% } %>
-                                            </div>
-                                        </div>
+                                                        </div>
+                                                    </div>
+                                                    <% } %>
                                     </div>
                                 </div>
                             </div>
-                        </body>
+                        </div>
+                    </div>
+                </body>
 
-                        <style>
-                            @keyframes fadeInUp {
-                                from {
-                                    opacity: 0;
-                                    transform: translateY(25px);
-                                }
+                <style>
+                    @keyframes fadeInUp {
+                        from {
+                            opacity: 0;
+                            transform: translateY(25px);
+                        }
 
-                                to {
-                                    opacity: 1;
-                                    transform: translateY(0);
-                                }
-                            }
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
 
-                            .animate-on-load {
-                                animation: fadeInUp 0.7s ease-out forwards;
-                                opacity: 0;
-                            }
+                    .animate-on-load {
+                        animation: fadeInUp 0.7s ease-out forwards;
+                        opacity: 0;
+                    }
 
-                            .col-md-6:last-child .animate-on-load:nth-child(1) {
-                                animation-delay: 0.2s;
-                            }
+                    .col-md-6:last-child .animate-on-load:nth-child(1) {
+                        animation-delay: 0.2s;
+                    }
 
-                            .col-md-6:last-child .animate-on-load:nth-child(2) {
-                                animation-delay: 0.3s;
-                            }
+                    .col-md-6:last-child .animate-on-load:nth-child(2) {
+                        animation-delay: 0.3s;
+                    }
 
-                            .col-md-6:last-child .animate-on-load:nth-child(3) {
-                                animation-delay: 0.4s;
-                            }
+                    .col-md-6:last-child .animate-on-load:nth-child(3) {
+                        animation-delay: 0.4s;
+                    }
 
-                            .col-md-6:last-child .animate-on-load:nth-child(4) {
-                                animation-delay: 0.5s;
-                            }
+                    .col-md-6:last-child .animate-on-load:nth-child(4) {
+                        animation-delay: 0.5s;
+                    }
 
-                            .col-md-6:last-child .animate-on-load:nth-child(5) {
-                                animation-delay: 0.6s;
-                            }
+                    .col-md-6:last-child .animate-on-load:nth-child(5) {
+                        animation-delay: 0.6s;
+                    }
 
-                            .col-md-6:last-child .animate-on-load:nth-child(6) {
-                                animation-delay: 0.7s;
-                            }
+                    .col-md-6:last-child .animate-on-load:nth-child(6) {
+                        animation-delay: 0.7s;
+                    }
 
-                            .btn {
-                                transition: transform 0.2s ease, box-shadow 0.2s ease;
-                            }
+                    .btn {
+                        transition: transform 0.2s ease, box-shadow 0.2s ease;
+                    }
 
-                            .btn:hover {
-                                transform: translateY(-2px);
-                                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-                            }
-                        </style>
+                    .btn:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                    }
+                </style>
 
-                        <script>
-                            document.addEventListener("DOMContentLoaded", function () {
-                                const deleteButton = document.getElementById('deleteBtn');
-                                const confirmationDiv = document.getElementById('confirmDelete');
-                                const cancelButton = document.getElementById('cancelDeleteBtn');
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const deleteButton = document.getElementById('deleteBtn');
+                        const confirmationDiv = document.getElementById('confirmDelete');
+                        const cancelButton = document.getElementById('cancelDeleteBtn');
 
-                                if (deleteButton && confirmationDiv && cancelButton) {
-                                    deleteButton.addEventListener('click', () => {
-                                        deleteButton.style.display = 'none';
-                                        confirmationDiv.style.display = 'inline-block';
-                                    });
-
-                                    cancelButton.addEventListener('click', () => {
-                                        confirmationDiv.style.display = 'none';
-                                        deleteButton.style.display = 'inline-block';
-                                    });
-                                }
+                        if (deleteButton && confirmationDiv && cancelButton) {
+                            deleteButton.addEventListener('click', () => {
+                                deleteButton.style.display = 'none';
+                                confirmationDiv.style.display = 'inline-block';
                             });
-                        </script>
+
+                            cancelButton.addEventListener('click', () => {
+                                confirmationDiv.style.display = 'none';
+                                deleteButton.style.display = 'inline-block';
+                            });
+                        }
+                    });
+                </script>

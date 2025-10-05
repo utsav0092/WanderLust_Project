@@ -49,6 +49,7 @@ router.get('/new', isLoggedIn, (req, res) => {  // added isLoggedIn middleware
 
 // POST /listings
 router.post('/',
+    isLoggedIn,
     validateListing,
     wrapAsync(async (req, res, next) => {
         // let { title, des, img, price, location, country } = req.body;
@@ -57,8 +58,9 @@ router.post('/',
         // }
         const newListing = new Listing(req.body.listing);
         console.log("New post added : ", newListing);
-        req.flash('success', 'Successfully made a new listing!');
+        newListing.owner = req.user._id; // req.user is populated by passport
         await newListing.save();
+        req.flash('success', 'Successfully made a new listing!');
         // console.log(newListing);
         res.redirect("/listings");
     }));
@@ -66,12 +68,13 @@ router.post('/',
 // GET /listings/:id - Read show route
 router.get('/:id', wrapAsync(async (req, res, next) => {
     let { id } = req.params;
-    const listing = await Listing.findById(id).populate("reviews");
+    const listing = await Listing.findById(id).populate("reviews").populate('owner');
     if (!listing) {
         // return next(new ExpressError(404, "Listing not found"));
         req.flash('error', 'Cannot find that listing!');
         return res.redirect('/listings');
     }
+    console.log(listing);
     res.render('listings/show.ejs', { listing });
 }));
 
@@ -89,13 +92,20 @@ router.get("/:id/edit", isLoggedIn, wrapAsync(async (req, res, next) => {
 // Update route
 router.put('/:id', isLoggedIn, validateListing, wrapAsync(async (req, res) => {
     let { id } = req.params;
-    await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    // await Listing.findByIdAndUpdate(id, { ...req.body.listing });
     // if (!req.body.listing) {
     //     throw new ExpressError(400, "Send valid response");
     // }
     // console.log(await Listing.findById(id));
-    req.flash('success', 'Successfully updated listing!');
-    res.redirect(`/listings/${id}`);
+    let listing = await Listing.findById(id);
+    if (listing.owner.equals(req.user._id)) { // Check if the logged-in user is the owner
+        await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+        req.flash('success', 'Successfully updated listing!');
+        res.redirect(`/listings/${id}`);
+    } else {
+        req.flash('error', 'You do not have permission to do that!');
+        return res.redirect(`/listings/${id}`);
+    }
 }));
 
 // DELETE //listings/:id

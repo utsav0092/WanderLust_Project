@@ -14,6 +14,7 @@ main()
 
 const initDB = async () => {
     await Listing.deleteMany({});
+    initdata.data = initdata.data.map((obj) => ({ ...obj, owner: "68d9a57106b352c2c40d431b" }));
     await Listing.insertMany(initdata.data);
     console.log("Data initialization done");
 };
