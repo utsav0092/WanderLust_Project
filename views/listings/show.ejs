@@ -96,71 +96,87 @@
                         <div class="col-lg-7">
                             <div class="card shadow-lg border-0 mb-5">
                                 <div class="card-body p-4">
-                                    <h3 class="mb-4 fw-bold text-primary">Leave a Review</h3>
-                                    <form action="/listings/<%= listing._id %>/reviews" method="post"
-                                        class="needs-validation" novalidate>
-                                        <div class="mb-3">
-                                            <label class="form-label fw-semibold" for="Rating">Rating</label>
-                                            <input class="form-range" type="range" id="Rating" min="1" max="5"
-                                                name="review[rating]" style="width: 100%;">
-                                            <div class="d-flex justify-content-between small text-muted">
-                                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                    <!----------------------------------------------------------------------->
+                                    <% if(currUser) { %>
+                                        <h3 class="mb-4 fw-bold text-primary">Leave a Review</h3>
+                                        <form action="/listings/<%= listing._id %>/reviews" method="post"
+                                            class="needs-validation" novalidate>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="Rating">Rating</label>
+                                                <input class="form-range" type="range" id="Rating" min="1" max="5"
+                                                    name="review[rating]" style="width: 100%;">
+                                                <div class="d-flex justify-content-between small text-muted">
+                                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label fw-semibold" for="Comments">Comments</label>
-                                            <textarea required id="Comments" cols="30" rows="4" name="review[comment]"
-                                                class="form-control" placeholder="Share your experience..."></textarea>
-                                            <div class="invalid-feedback mb-2">Please add some comments for
-                                                review</div>
-                                        </div>
-                                        <button class="btn btn-primary px-4">Submit Review</button>
-                                    </form>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold" for="Comments">Comments</label>
+                                                <textarea required id="Comments" cols="30" rows="4"
+                                                    name="review[comment]" class="form-control"
+                                                    placeholder="Share your experience..."></textarea>
+                                                <div class="invalid-feedback mb-2">Please add some comments for
+                                                    review</div>
+                                            </div>
+                                            <button class="btn btn-primary px-4">Submit Review</button>
+                                        </form>
+                                        <% } else { %>
+                                            <div class="alert alert-info text-center mb-0">
+                                                <h5 class="mb-2">Please <a href="/login"
+                                                        class="text-decoration-none">log
+                                                        in</a> to leave a review.</h5>
+                                            </div>
+                                            <% } %>
+                                                <!----------------------------------------------------------------------->
                                 </div>
                             </div>
-                            <div class="card shadow-sm border-0">
-                                <div class="card-body p-4">
-                                    <h4 class="fw-bold mb-4 text-secondary">All Reviews</h4>
-                                    <div class="row g-4">
-                                        <% // Filter out null/undefined reviews for safe rendering const
-                                            validReviews=listing.reviews.filter(r=> r);
-                                            if(validReviews.length === 0) {
-                                            %>
-                                            <div class="col-12 text-center text-muted">No reviews yet. Be the
-                                                first to review!</div>
-                                            <% } %>
-                                                <% for(let review of validReviews) { if(!review) continue; %>
-                                                    <div class="col-md-6">
-                                                        <div class="card h-100 border-0 shadow-sm">
-                                                            <div class="card-body d-flex flex-column">
-                                                                <div class="d-flex align-items-center mb-2">
-                                                                    <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff&size=40"
-                                                                        alt="Avatar" class="rounded-circle me-2"
-                                                                        width="40" height="40">
-                                                                    <div>
-                                                                        <span class="fw-semibold">Anonymous</span>
-                                                                        <span class="badge bg-warning text-dark ms-2">⭐
-                                                                            <%= review.rating %>
-                                                                        </span>
-                                                                    </div>
+                        </div>
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h4 class="fw-bold mb-4 text-secondary">All Reviews</h4>
+                                <div class="row g-4">
+                                    <% // Filter out null/undefined reviews for safe rendering const
+                                        validReviews=listing.reviews.filter(r=> r);
+                                        if(validReviews.length === 0) {
+                                        %>
+                                        <div class="col-12 text-center text-muted">No reviews yet. Be the
+                                            first to review!</div>
+                                        <% } %>
+                                            <% for(let review of validReviews) { if(!review) continue; %>
+                                                <div class="col-md-6">
+                                                    <div class="card h-100 border-0 shadow-sm">
+                                                        <div class="card-body d-flex flex-column">
+                                                            <div class="d-flex align-items-center mb-2">
+                                                                <div>
+                                                                    <span class="fw-semibold">
+                                                                        @<%= review.author.username %>
+                                                                    </span>
+                                                                    <span class="badge bg-warning text-dark ms-2">⭐
+                                                                        <%= review.rating %>
+                                                                    </span>
                                                                 </div>
-                                                                <p class="card-text flex-grow-1 text-secondary">
-                                                                    <%= review.comment %>
-                                                                </p>
+                                                            </div>
+                                                            <p class="card-text flex-grow-1 text-secondary">
+                                                                <%= review.comment %>
+                                                            </p>
+                                                            <!------------------------------------------------------------------------------->
+                                                            <% if (currUser && review.author &&
+                                                                currUser._id.equals(review.author._id)) { %>
                                                                 <form
                                                                     action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=delete"
                                                                     method="post" class="mt-2 align-self-end">
                                                                     <button
                                                                         class="btn btn-sm btn-outline-danger">Delete</button>
                                                                 </form>
-                                                            </div>
+                                                                <% } %>
+                                                                    <!------------------------------------------------------------------------------->
                                                         </div>
                                                     </div>
-                                                    <% } %>
-                                    </div>
+                                                </div>
+                                                <% } %>
                                 </div>
                             </div>
                         </div>
+                    </div>
                     </div>
                 </body>
 
