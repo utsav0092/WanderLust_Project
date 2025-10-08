@@ -28,7 +28,7 @@ const validateListing = (req, res, next) => {
 
 router.route("/")
     .get(wrapAsync(listingscontroller.index)) // Replaced with controller function
-    .post('/',
+    .post(
         isLoggedIn,
         validateListing,
         wrapAsync(listingscontroller.createListing) // Replaced with controller function
@@ -50,9 +50,9 @@ router.get('/new', isLoggedIn, listingscontroller.newListingForm); // Replaced w
 //-------------------------------------------------------------------------
 
 router.route("/:id")
-    .get('/:id', wrapAsync(listingscontroller.showListings)) // Replaced with controller function
-    .put('/:id', isLoggedIn, isOwner, validateListing, wrapAsync(listingscontroller.updateListing)) // Replaced with controller function
-    .delete('/:id', isLoggedIn, isOwner, wrapAsync(listingscontroller.deleteListing)); // Replaced with controller function
+    .get(wrapAsync(listingscontroller.showListings)) // Replaced with controller function
+    .put(isLoggedIn, isOwner, validateListing, wrapAsync(listingscontroller.updateListing)) // Replaced with controller function
+    .delete(isLoggedIn, isOwner, wrapAsync(listingscontroller.deleteListing)); // Replaced with controller function
 
 //-------------------------------------------------------------------------
 
