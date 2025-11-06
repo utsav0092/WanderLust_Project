@@ -7,6 +7,10 @@ const { listingSchema } = require('../schema.js');
 const { isLoggedIn, isOwner } = require('../middleware.js');
 const listingscontroller = require('../controllers/listings.js'); // Importing the controllers
 
+// File upload handling
+const multer = require('multer')
+const upload = multer({ dest: 'uploads/' })
+
 // router.get('/', (req, res) => {
 //     res.send("Hello To Home Page");
 // });
@@ -28,11 +32,14 @@ const validateListing = (req, res, next) => {
 
 router.route("/")
     .get(wrapAsync(listingscontroller.index)) // Replaced with controller function
-    .post(
-        isLoggedIn,
-        validateListing,
-        wrapAsync(listingscontroller.createListing) // Replaced with controller function
-    );
+    // .post(
+    //     isLoggedIn,
+    //     validateListing,
+    //     wrapAsync(listingscontroller.createListing) // Replaced with controller function
+    // );
+    .post(upload.single("listing[img]"), (req, res) => {
+        res.send(req.file); // To see the uploaded file details
+    });
 
 //-------------------------------------------------------------------------
 

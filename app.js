@@ -3,7 +3,7 @@
 // dotenv.config();
 if (process.env.NODE_ENV != 'production') {  // only in development mode
     require('dotenv').config(); // this will read .env file, parse the contents, assign it to process.env
-} 
+}
 console.log(process.env.SECRET);
 
 // Reguler setup 
