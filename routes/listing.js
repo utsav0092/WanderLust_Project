@@ -9,7 +9,16 @@ const listingscontroller = require('../controllers/listings.js'); // Importing t
 
 // File upload handling
 const multer = require('multer')
-const upload = multer({ dest: 'uploads/' })
+const { storage } = require("../cloudconfig.js"); // Importing the Cloudinary storage configuration
+const upload = multer({
+    storage,
+    fileFilter: (req, file, cb) => {
+        console.log("=== MULTER FILE FILTER ===");
+        console.log("File received:", file);
+        console.log("==========================");
+        cb(null, true);
+    }
+});
 
 // router.get('/', (req, res) => {
 //     res.send("Hello To Home Page");
@@ -32,14 +41,35 @@ const validateListing = (req, res, next) => {
 
 router.route("/")
     .get(wrapAsync(listingscontroller.index)) // Replaced with controller function
-    // .post(
-    //     isLoggedIn,
-    //     validateListing,
-    //     wrapAsync(listingscontroller.createListing) // Replaced with controller function
-    // );
-    .post(upload.single("listing[img]"), (req, res) => {
-        res.send(req.file); // To see the uploaded file details
-    });
+    .post(
+        isLoggedIn,
+        upload.single("listing[img]"),
+        validateListing,
+        wrapAsync(listingscontroller.createListing) // Replaced with controller function
+        // ,
+        // (req, res) => {
+        //     console.log("=== UPLOAD TEST ===");
+        //     console.log("req.file:", req.file);
+        //     console.log("===================");
+
+            // if (req.file) {
+            //     res.send({
+            //         success: true,
+            //         message: "File uploaded to Cloudinary!",
+            //         cloudinaryUrl: req.file.path,
+            //         filename: req.file.filename,
+            //         originalname: req.file.originalname,
+            //         fullFileObject: req.file
+            //     });
+            // } else {
+            //     res.send({
+            //         success: false,
+            //         message: "No file uploaded",
+            //         body: req.body
+            //     });
+            // }
+        // }
+    );
 
 //-------------------------------------------------------------------------
 

@@ -1,10 +1,8 @@
 // Load environment variables from .env file
-// const dotenv = require('dotenv');
-// dotenv.config();
-if (process.env.NODE_ENV != 'production') {  // only in development mode
-    require('dotenv').config(); // this will read .env file, parse the contents, assign it to process.env
+if (process.env.NODE_ENV != 'production') { // Only in development
+    require('dotenv').config();
+    // console.log(process.env.SECRET);
 }
-console.log(process.env.SECRET);
 
 // Reguler setup 
 const express = require('express');

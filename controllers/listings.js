@@ -25,16 +25,17 @@ module.exports.newListingForm = (req, res) => {  // added isLoggedIn middleware
 
 // Create route - POST /listings
 module.exports.createListing = async (req, res, next) => {
-    // let { title, des, img, price, location, country } = req.body;
-    // if (!req.body.listing) {
-    //     throw new ExpressError(400, "Send valid data for listing");
-    // }
+    let url = req.file.path;
+    // let filename = req.file.filename;
+    let filename = req.file.originalname;
+    // console.log(url, "...", filename);
+
     const newListing = new Listing(req.body.listing);
-    console.log("New post added : ", newListing);
     newListing.owner = req.user._id; // req.user is populated by passport
+    newListing.img = { url: url, filename: filename }; // Set img field with URL and filename
     await newListing.save();
+    console.log("New post added : ", newListing);
     req.flash('success', 'Successfully made a new listing!');
-    // console.log(newListing);
     res.redirect("/listings");
 };
 //-------------------------------------------------------------------------
