@@ -25,14 +25,17 @@ module.exports.newListingForm = (req, res) => {  // added isLoggedIn middleware
 
 // Create route - POST /listings
 module.exports.createListing = async (req, res, next) => {
-    let url = req.file.path;
-    // let filename = req.file.filename;
-    let filename = req.file.originalname;
-    // console.log(url, "...", filename);
-
     const newListing = new Listing(req.body.listing);
+
+    // If file is uploaded, set the img field
+    if (req.file) {
+        let url = req.file.path;
+        let filename = req.file.originalname;
+        newListing.img = { url: url, filename: filename };
+    }
+    // If no file is uploaded, img will use default values from schema
+
     newListing.owner = req.user._id; // req.user is populated by passport
-    newListing.img = { url: url, filename: filename }; // Set img field with URL and filename
     await newListing.save();
     console.log("New post added : ", newListing);
     req.flash('success', 'Successfully made a new listing!');
@@ -67,18 +70,44 @@ module.exports.renderEditForm = async (req, res, next) => {
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
-    // await Listing.findByIdAndUpdate(id, { ...req.body.listing });
-    // if (!req.body.listing) {
-    //     throw new ExpressError(400, "Send valid response");
-    // }
-    // console.log(await Listing.findById(id));
+    
+    // DEBUG: Log what we receive from the form
+    console.log("=== UPDATE DEBUG ===");
+    console.log("req.body.listing:", req.body.listing);
+    console.log("req.file:", req.file);
+    console.log("===================");
+    
+    // Extract listing data from req.body (excluding image as it comes from req.file)
+    let updateData = { ...req.body.listing };
+    
+    // CRITICAL FIX: Remove img field from updateData to prevent overwriting with empty/undefined value
+    // When form has enctype="multipart/form-data", the img field in req.body.listing becomes empty string
+    // This was causing the image to be saved as empty string instead of preserving the original image object
+    delete updateData.img;
+    
+    console.log("updateData after deleting img:", updateData); // DEBUG: Check what we're updating
+    
+    // Update the listing with new data (findByIdAndUpdate returns old document by default)
+    // Using {new: true} would return the updated document, but we fetch it again below anyway
+    // IMPORTANT: We deliberately exclude img from updateData above to preserve existing image
+    await Listing.findByIdAndUpdate(id, updateData);
+    
+    // Fetch the updated listing to work with latest data
+    let listing = await Listing.findById(id);
+    
+    console.log("Listing after findById (before image update):", listing); // DEBUG: Check listing state
 
-    // let listing = await Listing.findById(id);
-    // if (!listing.owner.equals(res.locals.currUser._id)) { // Check if the logged-in user is the owner
-    //     req.flash('error', 'You do not have permission to do that!');
-    //     return res.redirect(`/listings/${id}`);
-    // }
-    await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    // If a new image file is uploaded, update the image field separately
+    if (typeof req.file !== 'undefined') {
+        let url = req.file.path;
+        let filename = req.file.originalname;
+        listing.img = { url: url, filename: filename };
+        await listing.save(); // Save the updated image to the database
+    }
+    // Note: If no new image is uploaded, the existing image object {url, filename} will remain unchanged
+    // The delete updateData.img above ensures we don't overwrite it with empty string
+
+    console.log("Final updated listing:", listing); // DEBUG: Check final state
     req.flash('success', 'Successfully updated listing!');
     res.redirect(`/listings/${id}`);
 };

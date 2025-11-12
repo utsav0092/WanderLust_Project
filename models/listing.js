@@ -24,16 +24,15 @@ const listingSchema = new Schema({
         required: true,
     },
     img: {
-        // type: String,
-        // // default value set using ternary operator (src : mongoose -> doc -> virtual)
-        // default: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-        // set: (v) =>
-        //     v === ""
-        //         ? "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60"
-        //         : v,
-        // Using an object to store both URL and filename
-        url: String,
-        filename: String,
+        url: {
+            type: String,
+            default: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+            set: (v) => v === "" ? "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60" : v
+        },
+        filename: {
+            type: String,
+            default: "listingimage"
+        }
     },
     price: {
         type: Number,

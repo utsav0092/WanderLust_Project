@@ -46,29 +46,6 @@ router.route("/")
         upload.single("listing[img]"),
         validateListing,
         wrapAsync(listingscontroller.createListing) // Replaced with controller function
-        // ,
-        // (req, res) => {
-        //     console.log("=== UPLOAD TEST ===");
-        //     console.log("req.file:", req.file);
-        //     console.log("===================");
-
-            // if (req.file) {
-            //     res.send({
-            //         success: true,
-            //         message: "File uploaded to Cloudinary!",
-            //         cloudinaryUrl: req.file.path,
-            //         filename: req.file.filename,
-            //         originalname: req.file.originalname,
-            //         fullFileObject: req.file
-            //     });
-            // } else {
-            //     res.send({
-            //         success: false,
-            //         message: "No file uploaded",
-            //         body: req.body
-            //     });
-            // }
-        // }
     );
 
 //-------------------------------------------------------------------------
@@ -88,7 +65,7 @@ router.get('/new', isLoggedIn, listingscontroller.newListingForm); // Replaced w
 
 router.route("/:id")
     .get(wrapAsync(listingscontroller.showListings)) // Replaced with controller function
-    .put(isLoggedIn, isOwner, validateListing, wrapAsync(listingscontroller.updateListing)) // Replaced with controller function
+    .put(isLoggedIn, isOwner, upload.single("listing[img]"), validateListing, wrapAsync(listingscontroller.updateListing)) // Replaced with controller function
     .delete(isLoggedIn, isOwner, wrapAsync(listingscontroller.deleteListing)); // Replaced with controller function
 
 //-------------------------------------------------------------------------

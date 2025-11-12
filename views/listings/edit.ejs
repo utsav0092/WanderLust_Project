@@ -1,81 +1,87 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
-<% if(success && success.length > 0) { %>
-    <div class="success-alert">
-        <div class="success-content">
-            <div class="success-icon">
-                <i class="fas fa-check-circle"></i>
-            </div>
-            <div class="success-message">
-                <%= success %>
-            </div>
-            <div class="success-close">
-                <i class="fas fa-times"></i>
-            </div>
-        </div>
-    </div>
-<% } %>
-
-    <body>
-        <div class="row mt-5">
-            <div class="col-8 offset-2">
-                <h1>Edit this List</h1>
-                <form action="/listings/<%= listing._id %>?_method=put" method="post" class="needs-validation"
-                    novalidate>
-
-                    <div class="mb-3">
-                        <label for="title" class="form-label">Title</label>
-                        <input type="text" id="title" name="listing[title]" value="<%= listing.title %>"
-                            class="form-control" required>
-                        <div class="valid-feedback">Title looks good!</div>
-                        <div class="invalid-feedback">Please enter a title.</div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="des" class="form-label">Description</label>
-                        <textarea id="des" name="listing[des]" required
-                            class="form-control"><%= listing.des %></textarea>
-                        <div class="valid-feedback">Description looks great!</div>
-                        <div class="invalid-feedback">Please enter a short description.</div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="img" class="form-label">Image URL</label>
-                        <input type="text" class="form-control" name="listing[img]" id="img" value="<%= listing.img %>">
-                        <div class="valid-feedback">Image looks cool!</div>
-                        <div class="invalid-feedback">Please enter a valid image URL.</div>
-                    </div>
-
-                    <div class="row">
-                        <div class="mb-3 col-md-4">
-                            <label for="price" class="form-label">Price</label>
-                            <input type="number" class="form-control" id="price" name="listing[price]"
-                                value="<%= listing.price %>" required>
-                            <div class="valid-feedback">Price looks good!</div>
-                            <div class="invalid-feedback">Please enter a valid price.</div>
-                        </div>
-
-                        <div class="mb-3 col-md-8">
-                            <label for="location" class="form-label">Location</label>
-                            <input type="text" class="form-control" id="location" name="listing[location]"
-                                value="<%= listing.location %>" required>
-                            <div class="valid-feedback">Location looks good!</div>
-                            <div class="invalid-feedback">Please enter a location.</div>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="country" class="form-label">Country</label>
-                        <input type="text" class="form-control" id="country" name="listing[country]"
-                            value="<%= listing.country %>" required>
-                        <div class="valid-feedback">Country looks good!</div>
-                        <div class="invalid-feedback">Please enter a country.</div>
-                    </div>
-
-                    <button type="submit" class="btn btn-dark add-btn mt-2">Submit</button>
-                </form>
+    <% if(success && success.length> 0) { %>
+        <div class="success-alert">
+            <div class="success-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="success-message">
+                    <%= success %>
+                </div>
+                <div class="success-close">
+                    <i class="fas fa-times"></i>
+                </div>
             </div>
         </div>
-    </body>
+        <% } %>
 
-    <script src="/js/script.js"></script>
+            <body>
+                <div class="row mt-5">
+                    <div class="col-8 offset-2">
+                        <h1>Edit this List</h1>
+                        <!-- Added enctype="multipart/form-data" to enable file upload in edit form -->
+                        <form action="/listings/<%= listing._id %>?_method=put" method="post"
+                            enctype="multipart/form-data" class="needs-validation" novalidate>
+
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Title</label>
+                                <input type="text" id="title" name="listing[title]" value="<%= listing.title %>"
+                                    class="form-control" required>
+                                <div class="valid-feedback">Title looks good!</div>
+                                <div class="invalid-feedback">Please enter a title.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="des" class="form-label">Description</label>
+                                <textarea id="des" name="listing[des]" required
+                                    class="form-control"><%= listing.des %></textarea>
+                                <div class="valid-feedback">Description looks great!</div>
+                                <div class="invalid-feedback">Please enter a short description.</div>
+                            </div>
+
+                            <div>
+                                <label for="og_img">Originally uploaded Image</label><br>
+                                <img id="og_img" src="<%= listing.img.url %>" alt="uploaded image">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="img" class="form-label">Upload Image</label>
+                                <input type="file" class="form-control" name="listing[img]" id="img">
+                                <div class="valid-feedback">Image looks cool!</div>
+                                <div class="invalid-feedback">Please upload a new valid image.</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-4">
+                                    <label for="price" class="form-label">Price</label>
+                                    <input type="number" class="form-control" id="price" name="listing[price]"
+                                        value="<%= listing.price %>" required>
+                                    <div class="valid-feedback">Price looks good!</div>
+                                    <div class="invalid-feedback">Please enter a valid price.</div>
+                                </div>
+
+                                <div class="mb-3 col-md-8">
+                                    <label for="location" class="form-label">Location</label>
+                                    <input type="text" class="form-control" id="location" name="listing[location]"
+                                        value="<%= listing.location %>" required>
+                                    <div class="valid-feedback">Location looks good!</div>
+                                    <div class="invalid-feedback">Please enter a location.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="country" class="form-label">Country</label>
+                                <input type="text" class="form-control" id="country" name="listing[country]"
+                                    value="<%= listing.country %>" required>
+                                <div class="valid-feedback">Country looks good!</div>
+                                <div class="invalid-feedback">Please enter a country.</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark add-btn mt-2">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </body>
+
+            <script src="/js/script.js"></script>
