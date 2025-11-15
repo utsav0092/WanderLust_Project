@@ -65,36 +65,38 @@ module.exports.renderEditForm = async (req, res, next) => {
         req.flash('error', 'Cannot find that listing!');
         return res.redirect('/listings');
     }
-    res.render("listings/edit.ejs", { listing });
+    let originalImageURL = listing.img.url;
+    originalImageURL = originalImageURL.replace("/uploads", "/uploads/h_300, w_250"); // Example transformation for display purposes
+    res.render("listings/edit.ejs", { listing, originalImageURL });
 };
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
-    
+
     // DEBUG: Log what we receive from the form
     console.log("=== UPDATE DEBUG ===");
     console.log("req.body.listing:", req.body.listing);
     console.log("req.file:", req.file);
     console.log("===================");
-    
+
     // Extract listing data from req.body (excluding image as it comes from req.file)
     let updateData = { ...req.body.listing };
-    
+
     // CRITICAL FIX: Remove img field from updateData to prevent overwriting with empty/undefined value
     // When form has enctype="multipart/form-data", the img field in req.body.listing becomes empty string
     // This was causing the image to be saved as empty string instead of preserving the original image object
     delete updateData.img;
-    
+
     console.log("updateData after deleting img:", updateData); // DEBUG: Check what we're updating
-    
+
     // Update the listing with new data (findByIdAndUpdate returns old document by default)
     // Using {new: true} would return the updated document, but we fetch it again below anyway
     // IMPORTANT: We deliberately exclude img from updateData above to preserve existing image
     await Listing.findByIdAndUpdate(id, updateData);
-    
+
     // Fetch the updated listing to work with latest data
     let listing = await Listing.findById(id);
-    
+
     console.log("Listing after findById (before image update):", listing); // DEBUG: Check listing state
 
     // If a new image file is uploaded, update the image field separately
