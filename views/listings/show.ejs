@@ -90,10 +90,18 @@
                             </div>
                         </div>
                     </div>
+                    <hr>
+                    <!-- Map Section -->
+                    <div class="container my-5">
+                        <h3 class="fw-bold mb-4">Location on Map</h3>
+                        <div class="map-container">
+                            <div id="map"></div>
+                        </div>
                     </div>
                     <hr>
                     <!-- Review Section -->
-                    <div class="row justify-content-center my-5">
+                    <div class="container my-5">
+                    <div class="row justify-content-center">
                         <div class="col-lg-7">
                             <div class="card shadow-lg border-0 mb-5">
                                 <div class="card-body p-4">
@@ -250,5 +258,54 @@
                                 deleteButton.style.display = 'inline-block';
                             });
                         }
+                    });
+                </script>
+
+                <!-- Map Initialization Script -->
+                <script>
+                    console.log('Map script loaded');
+                    
+                    document.addEventListener('DOMContentLoaded', function() {
+                        console.log('DOM loaded, checking for map...');
+                        
+                        setTimeout(function() {
+                            console.log('Leaflet available?', typeof L !== 'undefined');
+                            console.log('Map element exists?', !!document.getElementById('map'));
+                            
+                            if (typeof L === 'undefined') {
+                                console.error('ERROR: Leaflet library not loaded');
+                                return;
+                            }
+                            
+                            const mapElement = document.getElementById('map');
+                            if (!mapElement) {
+                                console.error('ERROR: Map element not found');
+                                return;
+                            }
+                            
+                            try {
+                                console.log('Initializing map...');
+                                const coordinates = [28.7041, 77.1025];
+                                
+                                const map = L.map('map').setView(coordinates, 13);
+                                console.log('Map created');
+                                
+                                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                                    maxZoom: 19
+                                }).addTo(map);
+                                console.log('Tiles added');
+                                
+                                L.marker(coordinates)
+                                    .addTo(map)
+                                    .bindPopup('<b>Listing Location</b><br>Delhi, India')
+                                    .openPopup();
+                                console.log('Marker added');
+                                    
+                                console.log('✅ Map initialized successfully!');
+                            } catch (error) {
+                                console.error('ERROR initializing map:', error.message, error);
+                            }
+                        }, 100);
                     });
                 </script>
