@@ -46,6 +46,16 @@ const listingSchema = new Schema({
         type: String,
         required: true,
     },
+    coordinates: {
+        latitude: {
+            type: Number,
+            default: null,
+        },
+        longitude: {
+            type: Number,
+            default: null,
+        }
+    },
     reviews: [
         {
             type: Schema.Types.ObjectId,

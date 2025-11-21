@@ -202,6 +202,23 @@
                         }
                     }
 
+                    .map-container {
+                        border-radius: 8px;
+                        overflow: hidden;
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                        background-color: #f0f0f0;
+                    }
+
+                    #map {
+                        height: 400px;
+                        width: 100%;
+                        border-radius: 8px;
+                    }
+
+                    .leaflet-container {
+                        font-family: inherit;
+                    }
+
                     .animate-on-load {
                         animation: fadeInUp 0.7s ease-out forwards;
                         opacity: 0;
@@ -285,7 +302,13 @@
                             
                             try {
                                 console.log('Initializing map...');
-                                const coordinates = [28.7041, 77.1025];
+                                
+                                // Get coordinates from listing data
+                                const latitude = <%= listing.coordinates && listing.coordinates.latitude ? listing.coordinates.latitude : 'null' %>;
+                                const longitude = <%= listing.coordinates && listing.coordinates.longitude ? listing.coordinates.longitude : 'null' %>;
+                                
+                                // Use default coordinates if geocoding failed
+                                const coordinates = [latitude || 28.7041, longitude || 77.1025];
                                 
                                 const map = L.map('map').setView(coordinates, 13);
                                 console.log('Map created');
@@ -298,7 +321,7 @@
                                 
                                 L.marker(coordinates)
                                     .addTo(map)
-                                    .bindPopup('<b>Listing Location</b><br>Delhi, India')
+                                    .bindPopup('<b><%= listing.title %></b><br><%= listing.location %>, <%= listing.country %>')
                                     .openPopup();
                                 console.log('Marker added');
                                     

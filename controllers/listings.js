@@ -1,4 +1,5 @@
 const Listing = require('../models/listing.js');
+const { getCoordinates } = require('../utils/geocoder.js');
 
 // function for wrapping async functions to catch errors in express routes
 module.exports.index = async (req, res) => {
@@ -34,6 +35,11 @@ module.exports.createListing = async (req, res, next) => {
         newListing.img = { url: url, filename: filename };
     }
     // If no file is uploaded, img will use default values from schema
+
+    // Geocode the location to get coordinates
+    const locationString = `${newListing.location}, ${newListing.country}`;
+    const coordinates = await getCoordinates(locationString);
+    newListing.coordinates = coordinates;
 
     newListing.owner = req.user._id; // req.user is populated by passport
     await newListing.save();
@@ -106,6 +112,15 @@ module.exports.updateListing = async (req, res) => {
         listing.img = { url: url, filename: filename };
         await listing.save(); // Save the updated image to the database
     }
+    
+    // Geocode the location if location or country has changed
+    if (updateData.location || updateData.country) {
+        const locationString = `${listing.location}, ${listing.country}`;
+        const coordinates = await getCoordinates(locationString);
+        listing.coordinates = coordinates;
+        await listing.save();
+    }
+    
     // Note: If no new image is uploaded, the existing image object {url, filename} will remain unchanged
     // The delete updateData.img above ensures we don't overwrite it with empty string
 
