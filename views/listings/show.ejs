@@ -303,12 +303,23 @@
                             try {
                                 console.log('Initializing map...');
                                 
-                                // Get coordinates from listing data
-                                const latitude = <%= listing.coordinates && listing.coordinates.latitude ? listing.coordinates.latitude : 'null' %>;
-                                const longitude = <%= listing.coordinates && listing.coordinates.longitude ? listing.coordinates.longitude : 'null' %>;
+                                // Get coordinates from GeoJSON geometry
+                                const geometry = <%- listing.geometry && listing.geometry.coordinates ? JSON.stringify(listing.geometry) : 'null' %>;
+                                let latitude, longitude;
                                 
-                                // Use default coordinates if geocoding failed
-                                const coordinates = [latitude || 28.7041, longitude || 77.1025];
+                                if (geometry && geometry.coordinates && geometry.coordinates.length === 2) {
+                                    // GeoJSON format: [longitude, latitude]
+                                    longitude = geometry.coordinates[0];
+                                    latitude = geometry.coordinates[1];
+                                    console.log(`Using GeoJSON coordinates: lat=${latitude}, lng=${longitude}`);
+                                } else {
+                                    // Fallback to default coordinates (Delhi) if geocoding failed
+                                    latitude = 28.7041;
+                                    longitude = 77.1025;
+                                    console.log('Using default coordinates (Delhi)');
+                                }
+                                
+                                const coordinates = [latitude, longitude];
                                 
                                 const map = L.map('map').setView(coordinates, 13);
                                 console.log('Map created');
@@ -325,7 +336,7 @@
                                     .openPopup();
                                 console.log('Marker added');
                                     
-                                console.log('✅ Map initialized successfully!');
+                                console.log('✅ Map initialized successfully with GeoJSON!');
                             } catch (error) {
                                 console.error('ERROR initializing map:', error.message, error);
                             }

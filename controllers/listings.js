@@ -36,10 +36,10 @@ module.exports.createListing = async (req, res, next) => {
     }
     // If no file is uploaded, img will use default values from schema
 
-    // Geocode the location to get coordinates
+    // Geocode the location to get GeoJSON Point coordinates
     const locationString = `${newListing.location}, ${newListing.country}`;
-    const coordinates = await getCoordinates(locationString);
-    newListing.coordinates = coordinates;
+    const geometry = await getCoordinates(locationString);
+    newListing.geometry = geometry;
 
     newListing.owner = req.user._id; // req.user is populated by passport
     await newListing.save();
@@ -72,7 +72,7 @@ module.exports.renderEditForm = async (req, res, next) => {
         return res.redirect('/listings');
     }
     let originalImageURL = listing.img.url;
-    originalImageURL = originalImageURL.replace("/uploads", "/uploads/h_300, w_250"); // Example transformation for display purposes
+    originalImageURL = originalImageURL.replace("/uploads", "/uploads/h_300,w_250"); // Transform for smaller preview in edit form
     res.render("listings/edit.ejs", { listing, originalImageURL });
 };
 
@@ -116,8 +116,8 @@ module.exports.updateListing = async (req, res) => {
     // Geocode the location if location or country has changed
     if (updateData.location || updateData.country) {
         const locationString = `${listing.location}, ${listing.country}`;
-        const coordinates = await getCoordinates(locationString);
-        listing.coordinates = coordinates;
+        const geometry = await getCoordinates(locationString);
+        listing.geometry = geometry;
         await listing.save();
     }
     

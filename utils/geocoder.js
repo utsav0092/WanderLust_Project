@@ -8,9 +8,10 @@ const options = {
 const geocoder = NodeGeocoder(options);
 
 /**
- * Convert location string to coordinates
+ * Convert location string to GeoJSON Point coordinates
  * @param {string} location - Location string (e.g., "New York, USA")
- * @returns {Promise<Object>} - Object with latitude and longitude
+ * @returns {Promise<Object>} - GeoJSON Point object with type and coordinates [longitude, latitude]
+ * @reference https://geojson.org/ - GeoJSON specification
  */
 module.exports.getCoordinates = async (location) => {
     try {
@@ -18,18 +19,26 @@ module.exports.getCoordinates = async (location) => {
         
         if (!results || results.length === 0) {
             console.log(`No coordinates found for: ${location}`);
-            return { latitude: null, longitude: null };
+            return {
+                type: 'Point',
+                coordinates: null
+            };
         }
 
         const { latitude, longitude } = results[0];
         console.log(`Geocoded ${location} -> ${latitude}, ${longitude}`);
         
+        // GeoJSON format: [longitude, latitude]
         return {
-            latitude: latitude,
-            longitude: longitude
+            type: 'Point',
+            coordinates: [longitude, latitude]
         };
     } catch (error) {
         console.error(`Geocoding error for "${location}":`, error.message);
-        return { latitude: null, longitude: null };
+        return {
+            type: 'Point',
+            coordinates: null
+        };
     }
 };
+
