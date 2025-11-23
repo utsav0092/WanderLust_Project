@@ -70,9 +70,9 @@ const sessionOptions = {
 //-------------------------------------------------------------------------
 
 // Endpoints / Routes
-app.get('/', (req, res) => {
-    res.send("Hello world this is Root here");
-});
+// app.get('/', (req, res) => {
+//     res.send("Hello world this is Root here");
+// });
 
 //-------------------------------------------------------------------------
 

@@ -1,11 +1,106 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
+    <style>
+        #filters {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 15px;
+            scrollbar-width: thin;
+            scrollbar-color: #ccc transparent;
+        }
+
+        #filters::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        #filters::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #filters::-webkit-scrollbar-thumb {
+            background-color: #ccc;
+            border-radius: 3px;
+        }
+
+        .filter {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin-right: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .filter i {
+            margin-right: 8px;
+            color: #fe424d;
+        }
+
+        .filter span {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .filter:hover {
+            background-color: #fe424d;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .filter:hover span,
+        .filter:hover i {
+            color: #fff;
+        }
+    </style>
+
     <body>
         <div class="container mt-4">
-            <h1>All Listings</h1>
-            <br>
+            <!-- <h1>All Listings</h1> -->
 
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div id="filters">
+                <div class="filter">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>Trending</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                    <span>Budget Friendly</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Top Rated</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Worldwide</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Nightlife</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-mountain"></i>
+                    <span>Adventure</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Nature</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favorites</span>
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-umbrella-beach"></i>
+                    <span>Beach</span>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
                 <% allListing.forEach((listing, i)=> { %>
                     <div class="col">
                         <a href="/listings/<%= listing._id %>" class="text-decoration-none card-hover card-load"
