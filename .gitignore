@@ -4,3 +4,15 @@ node_modules
 .DS_Store
 .vscode
 npm-debug.log
+documentation
+logs
+*.log
+pids
+*.pid
+*.seed
+*.pid.lock
+coverage
+*.lcov
+.nyc_output
+*.tgz
+dist
