@@ -45,7 +45,8 @@ app.engine('ejs', ejsMate);
 //-----------------------------------------------------------------------
 
 //Atlas setup
-const dbURL = process.env.ATLAS_URL || 'mongodb://127.0.0.1:27017/wonderlust';
+// const dbURL = process.env.ATLAS_URL || 'mongodb://127.0.0.1:27017/wonderlust';
+const dbURL = process.env.ATLAS_URL;
 
 // MongoDB setup
 const mongoURL = dbURL;
@@ -82,7 +83,7 @@ store.on("error", function (err) {
 // Session configuration options for express-session middleware 
 const sessionOptions = {
     store: store, // to store session in MongoDB Atlas
-    secret: 'thisshouldbeabettersecretforenryption12345',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: {
