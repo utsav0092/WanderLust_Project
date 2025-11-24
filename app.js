@@ -66,23 +66,12 @@ async function connectDB() {
 
 // Session Store in MongoDB Atlas to avoid memory leaks using connect-mongo
 // Create store after DB connection (or it will fail)
-let storeConfig = {
+const store = MongoStore.create({
     mongoUrl: mongoURL,
     touchAfter: 24 * 60 * 60, // time period in seconds
     autoRemove: 'interval',
     autoRemoveInterval: 10 // Remove expired sessions every 10 minutes
-};
-
-// Add crypto safely with error handling
-try {
-    storeConfig.crypto = {
-        secret: 'thisshouldbeabettersecretforenryption12345',
-    };
-} catch (err) {
-    console.log('Crypto error, continuing without encryption:', err.message);
-}
-
-const store = MongoStore.create(storeConfig);
+});
 
 store.on("error", function (err) {
     console.log("SESSION STORE ERROR", err);
@@ -152,9 +141,9 @@ passport.deserializeUser(User.deserializeUser()); // how to get user from sessio
 
 // Middleware to pass flash messages and current user to all templates
 app.use((req, res, next) => {
-    res.locals.success = req.flash('success');
-    res.locals.error = req.flash('error');
-    res.locals.currUser = req.user; // Make current user available to all templates
+    res.locals.success = req.flash('success') || [];
+    res.locals.error = req.flash('error') || [];
+    res.locals.currUser = req.user || null; // Make current user available to all templates (default to null)
     next();
 });
 
