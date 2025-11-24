@@ -19,7 +19,7 @@ module.exports.signupPost = async (req, res, next) => {
             if (err) {
                 return next(err);
             }
-            req.flash('success', 'Welcome to WonderLust!');
+            req.flash('success', 'Welcome to Wanderlust!');
             res.redirect('/listings');
         });
     } catch (error) {
@@ -44,7 +44,7 @@ module.exports.loginPost = async (req, res, next) => {
         // console.log("Session ID:", req.sessionID);
         // console.log("====================");
 
-        req.flash('success', 'Welcome back to WonderLust!');
+        req.flash('success', 'Welcome back to Wanderlust!');
         // res.redirect('/listings');
         const redirectUrl = (res.locals && res.locals.redirectUrl) ? res.locals.redirectUrl : '/listings';
         res.redirect(redirectUrl); // Redirect to the originally requested URL or /listings.
