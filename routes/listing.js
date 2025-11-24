@@ -54,6 +54,9 @@ router.route("/")
 // GET /Listings/new - to form
 router.get('/new', isLoggedIn, listingscontroller.newListingForm); // Replaced with controller function
 
+// GET /listings/search - search listings
+router.get('/search', wrapAsync(listingscontroller.searchListings)); // Replaced with controller function
+
 // POST /listings
 // router.post('/',
 //     isLoggedIn,

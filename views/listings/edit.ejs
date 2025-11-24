@@ -84,6 +84,22 @@
                                 <div class="invalid-feedback">Please enter a country.</div>
                             </div>
 
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category</label>
+                                <select id="category" name="listing[category]" class="form-control" required>
+                                    <option value="Beach" <%= listing.category === 'Beach' ? 'selected' : '' %>>Beach</option>
+                                    <option value="Mountain" <%= listing.category === 'Mountain' ? 'selected' : '' %>>Mountain</option>
+                                    <option value="City" <%= listing.category === 'City' ? 'selected' : '' %>>City</option>
+                                    <option value="Countryside" <%= listing.category === 'Countryside' ? 'selected' : '' %>>Countryside</option>
+                                    <option value="Desert" <%= listing.category === 'Desert' ? 'selected' : '' %>>Desert</option>
+                                    <option value="Forest" <%= listing.category === 'Forest' ? 'selected' : '' %>>Forest</option>
+                                    <option value="Island" <%= listing.category === 'Island' ? 'selected' : '' %>>Island</option>
+                                    <option value="Other" <%= listing.category === 'Other' ? 'selected' : '' %>>Other</option>
+                                </select>
+                                <div class="valid-feedback">Category looks good!</div>
+                                <div class="invalid-feedback">Please select a category.</div>
+                            </div>
+
                             <button type="submit" class="btn btn-dark add-btn mt-2">Submit</button>
                         </form>
                     </div>

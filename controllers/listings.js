@@ -139,3 +139,76 @@ module.exports.deleteListing = async (req, res) => {
     res.redirect('/listings');
 };
 //-------------------------------------------------------------------------
+
+// Search listings controller function
+module.exports.searchListings = async (req, res) => {
+    try {
+        const { q, category } = req.query;
+        let searchQueryObj = {}; // Changed variable name to avoid confusion
+        const searchQuery = q || ''; // Search query string for display
+
+        // Build search query for title, description, location
+        if (q && q.trim()) {
+            searchQueryObj.$or = [
+                { title: { $regex: q, $options: 'i' } },
+                { des: { $regex: q, $options: 'i' } },
+                { location: { $regex: q, $options: 'i' } },
+                { country: { $regex: q, $options: 'i' } }
+            ];
+        }
+
+        // Add category filter if provided
+        if (category && category !== 'All') {
+            searchQueryObj.category = category;
+        }
+
+        // Execute search query
+        const searchResults = await Listing.find(searchQueryObj);
+
+        // Calculate similarity score for better ranking
+        const rankedResults = searchResults.map(listing => {
+            let score = 0;
+
+            if (q && q.trim()) {
+                const queryLower = q.toLowerCase();
+                
+                // Title match gets highest score
+                if (listing.title.toLowerCase().includes(queryLower)) {
+                    score += 100;
+                }
+                
+                // Location match
+                if (listing.location.toLowerCase().includes(queryLower)) {
+                    score += 80;
+                }
+                
+                // Country match
+                if (listing.country.toLowerCase().includes(queryLower)) {
+                    score += 60;
+                }
+                
+                // Description match
+                if (listing.des.toLowerCase().includes(queryLower)) {
+                    score += 40;
+                }
+            }
+
+            return { listing, score };
+        });
+
+        // Sort by relevance score (highest first)
+        rankedResults.sort((a, b) => b.score - a.score);
+        const sortedListings = rankedResults.map(r => r.listing);
+
+        res.render('listings/search.ejs', { 
+            searchResults: sortedListings, 
+            searchQuery: searchQuery,
+            selectedCategory: category || 'All'
+        });
+    } catch (error) {
+        console.error('Search error:', error);
+        req.flash('error', 'Error performing search!');
+        res.redirect('/listings');
+    }
+};
+//-------------------------------------------------------------------------

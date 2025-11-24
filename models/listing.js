@@ -12,6 +12,7 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 const Review = require('./review.js');
+const { required } = require('joi');
 
 // Schema
 const listingSchema = new Schema({
@@ -56,12 +57,17 @@ const listingSchema = new Schema({
             type: [Number], // [longitude, latitude]
             default: null,
             validate: {
-                validator: function(v) {
+                validator: function (v) {
                     return v === null || (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && typeof v[1] === 'number');
                 },
                 message: 'Coordinates must be [longitude, latitude]'
             }
         }
+    },
+    category: {
+        type: String,
+        enum: ['Beach', 'Mountain', 'City', 'Countryside', 'Desert', 'Forest', 'Island', 'Other'],
+        default: 'Other',
     },
     reviews: [
         {

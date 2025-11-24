@@ -37,15 +37,22 @@ module.exports.loginGet = (req, res) => {
 };
 
 // Route for handling user login in controllers/users.js
-module.exports.loginPost = async (req, res) => {
-    // console.log("=== LOGIN SUCCESS ===");
-    // console.log("Logged in user:", req.user);
-    // console.log("Session ID:", req.sessionID);
-    // console.log("====================");
+module.exports.loginPost = async (req, res, next) => {
+    try {
+        // console.log("=== LOGIN SUCCESS ===");
+        // console.log("Logged in user:", req.user);
+        // console.log("Session ID:", req.sessionID);
+        // console.log("====================");
 
-    req.flash('success', 'Welcome back to WonderLust!');
-    // res.redirect('/listings');
-    res.redirect(res.locals.redirectUrl || '/listings'); // Redirect to the originally requested URL or /listings.
+        req.flash('success', 'Welcome back to WonderLust!');
+        // res.redirect('/listings');
+        const redirectUrl = (res.locals && res.locals.redirectUrl) ? res.locals.redirectUrl : '/listings';
+        res.redirect(redirectUrl); // Redirect to the originally requested URL or /listings.
+    } catch (error) {
+        console.error('Login error:', error);
+        req.flash('error', 'An error occurred during login');
+        res.redirect('/login');
+    }
 };
 
 //-------------------------------------------------------------------------

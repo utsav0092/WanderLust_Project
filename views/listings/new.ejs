@@ -60,6 +60,23 @@
                         <div class="invalid-feedback">Please enter a country.</div>
                     </div>
 
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select id="category" name="listing[category]" class="form-control" required>
+                            <option value="">Select a category</option>
+                            <option value="Beach">Beach</option>
+                            <option value="Mountain">Mountain</option>
+                            <option value="City">City</option>
+                            <option value="Countryside">Countryside</option>
+                            <option value="Desert">Desert</option>
+                            <option value="Forest">Forest</option>
+                            <option value="Island">Island</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="valid-feedback">Category looks good!</div>
+                        <div class="invalid-feedback">Please select a category.</div>
+                    </div>
+
                     <button type="submit" class="btn btn-dark mt-2 add-btn">Create New</button>
                 </form>
             </div>

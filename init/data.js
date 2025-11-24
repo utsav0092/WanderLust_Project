@@ -9,6 +9,7 @@ const sampleListings = [
         price: 1500,
         location: "Malibu",
         country: "United States",
+        category: "Beach",
         geometry: {
             type: "Point",
             coordinates: [-118.6811, 34.0195]
@@ -24,6 +25,7 @@ const sampleListings = [
         price: 1200,
         location: "New York City",
         country: "United States",
+        category: "City",
         geometry: {
             type: "Point",
             coordinates: [-74.0060, 40.7128]
@@ -39,6 +41,7 @@ const sampleListings = [
         price: 1000,
         location: "Aspen",
         country: "United States",
+        category: "Mountain",
         geometry: {
             type: "Point",
             coordinates: [-106.8175, 39.1911]
@@ -54,6 +57,7 @@ const sampleListings = [
         price: 2500,
         location: "Florence",
         country: "Italy",
+        category: "Countryside",
         geometry: {
             type: "Point",
             coordinates: [11.2558, 43.7696]
@@ -69,6 +73,7 @@ const sampleListings = [
         price: 800,
         location: "Portland",
         country: "United States",
+        category: "Forest",
         geometry: {
             type: "Point",
             coordinates: [-122.6762, 45.5152]
@@ -84,6 +89,7 @@ const sampleListings = [
         price: 2000,
         location: "Cancun",
         country: "Mexico",
+        category: "Beach",
         geometry: {
             type: "Point",
             coordinates: [-86.8515, 21.1619]
@@ -99,6 +105,7 @@ const sampleListings = [
         price: 900,
         location: "Lake Tahoe",
         country: "United States",
+        category: "Countryside",
         geometry: {
             type: "Point",
             coordinates: [-120.0681, 39.0968]
@@ -114,6 +121,7 @@ const sampleListings = [
         price: 3500,
         location: "Los Angeles",
         country: "United States",
+        category: "City",
         geometry: {
             type: "Point",
             coordinates: [-118.2437, 34.0522]
@@ -129,6 +137,7 @@ const sampleListings = [
         price: 3000,
         location: "Verbier",
         country: "Switzerland",
+        category: "Mountain",
         geometry: {
             type: "Point",
             coordinates: [7.2283, 46.0947]
@@ -144,6 +153,7 @@ const sampleListings = [
         price: 4000,
         location: "Serengeti National Park",
         country: "Tanzania",
+        category: "Desert",
         geometry: {
             type: "Point",
             coordinates: [34.8888, -2.3333]
@@ -159,6 +169,7 @@ const sampleListings = [
         price: 1800,
         location: "Amsterdam",
         country: "Netherlands",
+        category: "City",
         geometry: {
             type: "Point",
             coordinates: [4.8952, 52.3676]
@@ -174,6 +185,7 @@ const sampleListings = [
         price: 10000,
         location: "Fiji",
         country: "Fiji",
+        category: "Island",
         geometry: {
             type: "Point",
             coordinates: [178.0652, -18.3193]
@@ -183,12 +195,13 @@ const sampleListings = [
         title: "Charming Cottage in the Cotswolds",
         des: "Escape to the picturesque Cotswolds in this quaint and charming cottage with a thatched roof.",
         img: {
-            url: "https://images.unsplash.com/photo-1602088113235-229c19758e9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+            url: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
             filename: "listingimage13",
         },
         price: 1200,
         location: "Cotswolds",
         country: "United Kingdom",
+        category: "Countryside",
         geometry: {
             type: "Point",
             coordinates: [-1.8019, 51.9454]
@@ -204,6 +217,7 @@ const sampleListings = [
         price: 2200,
         location: "Boston",
         country: "United States",
+        category: "City",
         geometry: {
             type: "Point",
             coordinates: [-71.0589, 42.3601]
@@ -219,6 +233,7 @@ const sampleListings = [
         price: 1800,
         location: "Bali",
         country: "Indonesia",
+        category: "Beach",
         geometry: {
             type: "Point",
             coordinates: [115.1889, -8.6500]
@@ -234,6 +249,7 @@ const sampleListings = [
         price: 1500,
         location: "Banff",
         country: "Canada",
+        category: "Mountain",
         geometry: {
             type: "Point",
             coordinates: [-115.5708, 51.1788]
@@ -249,6 +265,7 @@ const sampleListings = [
         price: 1600,
         location: "Miami",
         country: "United States",
+        category: "City",
         geometry: {
             type: "Point",
             coordinates: [-80.1918, 25.7617]
@@ -264,6 +281,7 @@ const sampleListings = [
         price: 3000,
         location: "Phuket",
         country: "Thailand",
+        category: "Beach",
         geometry: {
             type: "Point",
             coordinates: [98.3923, 7.8804]
@@ -279,6 +297,7 @@ const sampleListings = [
         price: 4000,
         location: "Scottish Highlands",
         country: "United Kingdom",
+        category: "Countryside",
         geometry: {
             type: "Point",
             coordinates: [-4.4085, 57.2863]
@@ -294,6 +313,7 @@ const sampleListings = [
         price: 5000,
         location: "Dubai",
         country: "United Arab Emirates",
+        category: "Desert",
         geometry: {
             type: "Point",
             coordinates: [55.2708, 25.2048]
@@ -309,6 +329,7 @@ const sampleListings = [
         price: 1100,
         location: "Montana",
         country: "United States",
+        category: "Countryside",
         geometry: {
             type: "Point",
             coordinates: [-109.6333, 47.0527]
@@ -324,6 +345,7 @@ const sampleListings = [
         price: 2500,
         location: "Mykonos",
         country: "Greece",
+        category: "Island",
         geometry: {
             type: "Point",
             coordinates: [25.3269, 37.4467]
@@ -339,6 +361,7 @@ const sampleListings = [
         price: 750,
         location: "Costa Rica",
         country: "Costa Rica",
+        category: "Forest",
         geometry: {
             type: "Point",
             coordinates: [-83.7534, 9.7489]
@@ -354,6 +377,7 @@ const sampleListings = [
         price: 1600,
         location: "Charleston",
         country: "United States",
+        category: "City",
         geometry: {
             type: "Point",
             coordinates: [-79.9311, 32.7765]
@@ -369,6 +393,7 @@ const sampleListings = [
         price: 2000,
         location: "Tokyo",
         country: "Japan",
+        category: "City",
         geometry: {
             type: "Point",
             coordinates: [139.6917, 35.6895]
@@ -384,6 +409,7 @@ const sampleListings = [
         price: 1200,
         location: "New Hampshire",
         country: "United States",
+        category: "Countryside",
         geometry: {
             type: "Point",
             coordinates: [-71.6313, 43.4525]
@@ -399,6 +425,7 @@ const sampleListings = [
         price: 6000,
         location: "Maldives",
         country: "Maldives",
+        category: "Island",
         geometry: {
             type: "Point",
             coordinates: [73.5080, 3.8480]
@@ -414,6 +441,7 @@ const sampleListings = [
         price: 4000,
         location: "Aspen",
         country: "United States",
+        category: "Mountain",
         geometry: {
             type: "Point",
             coordinates: [-106.8175, 39.1911]
@@ -429,6 +457,7 @@ const sampleListings = [
         price: 1800,
         location: "Costa Rica",
         country: "Costa Rica",
+        category: "Beach",
         geometry: {
             type: "Point",
             coordinates: [-83.7534, 9.7489]

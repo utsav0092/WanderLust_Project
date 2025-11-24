@@ -8,7 +8,8 @@ module.exports.listingSchema = Joi.object({
         img: Joi.string().allow("", null),
         price: Joi.number().required().min(0),
         location: Joi.string().required(),
-        country: Joi.string().required()
+        country: Joi.string().required(),
+        category: Joi.string().valid('Beach', 'Mountain', 'City', 'Countryside', 'Desert', 'Forest', 'Island', 'Other').default('Other')
     }).required()
 });
 

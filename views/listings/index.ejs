@@ -61,6 +61,29 @@
         <div class="container mt-4">
             <!-- <h1>All Listings</h1> -->
 
+            <!-- Search Bar -->
+            <div class="mb-4">
+                <form action="/listings/search" method="GET">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="q" placeholder="Search by title, location, country..." value="">
+                        <select class="form-select" name="category" style="max-width: 200px;">
+                            <option value="All">All Categories</option>
+                            <option value="Beach">Beach</option>
+                            <option value="Mountain">Mountain</option>
+                            <option value="City">City</option>
+                            <option value="Countryside">Countryside</option>
+                            <option value="Desert">Desert</option>
+                            <option value="Forest">Forest</option>
+                            <option value="Island">Island</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <button class="btn btn-danger" type="submit">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+
             <div id="filters">
                 <div class="filter">
                     <i class="fa-solid fa-fire"></i>

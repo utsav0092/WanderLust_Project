@@ -11,7 +11,8 @@ const path = require('path');
 // const Listing = require('./models/listing.js');
 const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
-const session = require('express-session');
+const session = require('express-session'); // to manage session in express apps
+const MongoStore = require('connect-mongo'); // to store session on MongoDB Atlas
 const flash = require('connect-flash');
 // const wrapAsync = require('./utils/wrapAsync.js');
 // const ExpressError = require('./utils/ExpressError.js');
@@ -43,20 +44,56 @@ app.engine('ejs', ejsMate);
 
 //-----------------------------------------------------------------------
 
+//Atlas setup
+const dbURL = process.env.ATLAS_URL || 'mongodb://127.0.0.1:27017/wonderlust';
+
 // MongoDB setup
-const mongoURL = 'mongodb://127.0.0.1:27017/wonderlust';
-async function main() {
-    await mongoose.connect(mongoURL);
+const mongoURL = dbURL;
+
+// Connect to MongoDB FIRST
+async function connectDB() {
+    try {
+        await mongoose.connect(mongoURL);
+        console.log("Database connected");
+        return true;
+    } catch (err) {
+        console.log("Database connection error:", err);
+        return false;
+    }
 }
-main()
-    .then(res => console.log("Database connected"))
-    .catch(err => console.log(err));
 
 //-------------------------------------------------------------------------
 
-// Session
+// Session Store in MongoDB Atlas to avoid memory leaks using connect-mongo
+// Create store after DB connection (or it will fail)
+let storeConfig = {
+    mongoUrl: mongoURL,
+    touchAfter: 24 * 60 * 60, // time period in seconds
+    autoRemove: 'interval',
+    autoRemoveInterval: 10 // Remove expired sessions every 10 minutes
+};
+
+// Add crypto safely with error handling
+try {
+    storeConfig.crypto = {
+        secret: 'thisshouldbeabettersecretforenryption12345',
+    };
+} catch (err) {
+    console.log('Crypto error, continuing without encryption:', err.message);
+}
+
+const store = MongoStore.create(storeConfig);
+
+store.on("error", function (err) {
+    console.log("SESSION STORE ERROR", err);
+});
+
+//-------------------------------------------------------------------------
+
+// Session configuration options for express-session middleware 
 const sessionOptions = {
-    secret: 'thisshouldbeabettersecret!',
+    store: store, // to store session in MongoDB Atlas
+    secret: 'thisshouldbeabettersecretforenryption12345',
     resave: false,
     saveUninitialized: true,
     cookie: {
@@ -165,6 +202,11 @@ app.use((err, req, res, next) => {
 //-------------------------------------------------------------------------
 
 //Listening port
-app.listen(port, hostname, () => {
-    console.log(`App is running on http://${hostname}:${port}/listings`);
+connectDB().then(() => {
+    app.listen(port, hostname, () => {
+        console.log(`App is running on http://${hostname}:${port}/listings`);
+    });
+}).catch((err) => {
+    console.error("Failed to start server - Database connection error:", err);
+    process.exit(1);
 });
