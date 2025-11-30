@@ -29,8 +29,8 @@ const userRoutes = require('./routes/user.js');
 
 // Express app setup
 const app = express();
-const hostname = '127.0.0.1';
-const port = 3000;
+const hostname = '0.0.0.0';
+const port = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -45,8 +45,7 @@ app.engine('ejs', ejsMate);
 //-----------------------------------------------------------------------
 
 //Atlas setup
-// const dbURL = process.env.ATLAS_URL || 'mongodb://127.0.0.1:27017/wonderlust';
-const dbURL = process.env.ATLAS_URL;
+const dbURL = process.env.MONGODB_URL || process.env.ATLAS_URL;
 
 // MongoDB setup
 const mongoURL = dbURL;
@@ -194,7 +193,9 @@ app.use((err, req, res, next) => {
 //Listening port
 connectDB().then(() => {
     app.listen(port, hostname, () => {
-        console.log(`App is running on http://${hostname}:${port}/listings`);
+        console.log(`Server running on port ${port}`);
+        console.log(`Listening on ${hostname}`);
+        console.log(`App is running on http://localhost:${port}/listings`);
     });
 }).catch((err) => {
     console.error("Failed to start server - Database connection error:", err);
